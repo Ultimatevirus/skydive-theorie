@@ -12,6 +12,7 @@ import app as app_module
 import db as db_module
 import taf as taf_module
 from app import app
+from question_repository import QuestionRepository
 
 
 _reference_directory = None
@@ -42,6 +43,20 @@ def csrf_data(client, **data):
             token = "test-csrf-token"
             session["csrf_token"] = token
     return {"csrf_token": token, **data}
+
+
+def make_question_repository(*rows):
+    """Build an in-memory question repository; ids are assigned 1, 2, 3, ..."""
+    defaults = {
+        "level": "A", "language": "NL", "topic": "Materiaal", "subtopic": "Harnas",
+        "is_active": 1, "true_answer": "Ja", "false_answers": "[]",
+        "image_key": None, "image_local_source": None,
+        "image_original_source": None, "source": None,
+    }
+    return QuestionRepository(
+        {**defaults, **row, "id": index, "Key": index}
+        for index, row in enumerate(rows, 1)
+    )
 
 
 class ErrorPageTests(unittest.TestCase):
@@ -536,74 +551,21 @@ class PracticeFlowTests(unittest.TestCase):
         self.assertIn("Server access logs are retained for a maximum of <strong>30 days</strong>", english_html)
 
     def test_questions_are_filtered_by_language(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            """
-            CREATE TABLE questions (
-                id INTEGER PRIMARY KEY,
-                level TEXT,
-                language TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT
-            )
-            """
+        repository = make_question_repository(
+            {"language": "NL", "topic": "Materiaal", "subtopic": "Harnas", "question": "Nederlands"},
+            {"language": "EN", "topic": "Equipment", "subtopic": "Harness", "question": "English", "true_answer": "Yes"},
         )
-        conn.executemany(
-            "INSERT INTO questions (level, language, topic, subtopic, is_active, question, true_answer, false_answers) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            [
-                ("A", "NL", "Materiaal", "Harnas", 1, "Nederlands", "Ja", "[]"),
-                ("A", "EN", "Equipment", "Harness", 1, "English", "Yes", "[]"),
-            ],
-        )
-        conn.commit()
-        conn.close()
+        with patch.object(app_module, "QUESTIONS", repository):
+            questions = app_module.fetch_questions("A", 1, language="EN")
 
-        try:
-            with patch.object(app_module, "get_db_path", return_value=db_path):
-                questions = app_module.fetch_questions("A", 1, language="EN")
-
-            self.assertEqual(len(questions), 1)
-            self.assertEqual(questions[0]["question"], "English")
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+        self.assertEqual(len(questions), 1)
+        self.assertEqual(questions[0]["question"], "English")
 
     def test_language_change_clears_old_free_practice_topic_filter(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            """
-            CREATE TABLE questions (
-                id INTEGER PRIMARY KEY,
-                level TEXT,
-                language TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT
-            )
-            """
+        repository = make_question_repository(
+            {"language": "NL", "topic": "Materiaal", "subtopic": "Harnas", "question": "Nederlandse vraag", "false_answers": "['Nee']"},
+            {"language": "EN", "topic": "Equipment", "subtopic": "Harness", "question": "English question", "true_answer": "Yes", "false_answers": "['No']"},
         )
-        conn.executemany(
-            "INSERT INTO questions (level, language, topic, subtopic, is_active, question, true_answer, false_answers) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            [
-                ("A", "NL", "Materiaal", "Harnas", 1, "Nederlandse vraag", "Ja", "['Nee']"),
-                ("A", "EN", "Equipment", "Harness", 1, "English question", "Yes", "['No']"),
-            ],
-        )
-        conn.commit()
-        conn.close()
 
         client = app.test_client()
         with client.session_transaction() as session:
@@ -619,37 +581,32 @@ class PracticeFlowTests(unittest.TestCase):
                 }
             )
 
-        try:
-            app_module._language_column_cache.clear()
-            with patch.object(app_module, "get_db_path", return_value=db_path):
-                language_response = client.post(
-                    "/language",
-                    data=csrf_data(client, language="EN"),
-                    headers={"Referer": "http://localhost/exam"},
-                )
-                self.assertEqual(language_response.status_code, 302)
+        with patch.object(app_module, "QUESTIONS", repository):
+            language_response = client.post(
+                "/language",
+                data=csrf_data(client, language="EN"),
+                headers={"Referer": "http://localhost/exam"},
+            )
+            self.assertEqual(language_response.status_code, 302)
 
-                exam_response = client.get("/exam")
-                self.assertEqual(exam_response.status_code, 200)
-                self.assertIn("English question", exam_response.get_data(as_text=True))
+            exam_response = client.get("/exam")
+            self.assertEqual(exam_response.status_code, 200)
+            self.assertIn("English question", exam_response.get_data(as_text=True))
 
-                with client.session_transaction() as session:
-                    question_ids = session["exam_question_ids"]
-                    self.assertNotIn("selected_topics", session)
+            with client.session_transaction() as session:
+                question_ids = session["exam_question_ids"]
+                self.assertNotIn("selected_topics", session)
 
-                result_response = client.post(
-                    "/exam",
-                    data=csrf_data(
-                        client,
-                        **{f"answer_{question_ids[0]}": "Yes"},
-                    ),
-                )
+            result_response = client.post(
+                "/exam",
+                data=csrf_data(
+                    client,
+                    **{f"answer_{question_ids[0]}": "Yes"},
+                ),
+            )
 
-            self.assertEqual(result_response.status_code, 200)
-            self.assertIn("Your score: 1 / 1", result_response.get_data(as_text=True))
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+        self.assertEqual(result_response.status_code, 200)
+        self.assertIn("Your score: 1 / 1", result_response.get_data(as_text=True))
 
     def test_practice_page_shows_level_question_and_cards(self):
         client = app.test_client()
@@ -696,38 +653,11 @@ class PracticeFlowTests(unittest.TestCase):
         self.assertIn("Je score:", response.get_data(as_text=True))
 
     def test_exam_results_show_source_only_for_incorrect_answers_with_source(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            """
-            CREATE TABLE questions (
-                level TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT,
-                source TEXT
-            )
-            """
+        repository = make_question_repository(
+            {"question": "Wrong answer with source?", "source": "BVR20260303"},
+            {"question": "Correct answer with source?", "source": "Should not be shown"},
+            {"question": "Wrong answer without source?"},
         )
-        conn.executemany(
-            """
-            INSERT INTO questions
-                (level, topic, subtopic, is_active, question, true_answer, false_answers, source)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            [
-                ("A", "Materiaal", "Harnas", 1, "Wrong answer with source?", "Ja", "[]", "BVR20260303"),
-                ("A", "Materiaal", "Harnas", 1, "Correct answer with source?", "Ja", "[]", "Should not be shown"),
-                ("A", "Materiaal", "Harnas", 1, "Wrong answer without source?", "Ja", "[]", None),
-            ],
-        )
-        conn.commit()
-        conn.close()
 
         client = app.test_client()
         with client.session_transaction() as session:
@@ -743,158 +673,105 @@ class PracticeFlowTests(unittest.TestCase):
                 }
             )
 
-        try:
-            app_module._language_column_cache.clear()
-            with patch.object(app_module, "get_db_path", return_value=db_path):
-                response = client.post(
-                    "/exam",
-                    data={
-                        "csrf_token": "test-csrf-token",
-                        "answer_1": "Nee",
-                        "answer_2": "Ja",
-                        "answer_3": "Nee",
-                    },
-                )
+        with patch.object(app_module, "QUESTIONS", repository):
+            response = client.post(
+                "/exam",
+                data={
+                    "csrf_token": "test-csrf-token",
+                    "answer_1": "Nee",
+                    "answer_2": "Ja",
+                    "answer_3": "Nee",
+                },
+            )
 
-            html = response.get_data(as_text=True)
-            self.assertEqual(response.status_code, 200)
-            self.assertIn("Bron: BVR20260303", html)
-            self.assertNotIn("Should not be shown", html)
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+        html = response.get_data(as_text=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Bron: BVR20260303", html)
+        self.assertNotIn("Should not be shown", html)
 
     def test_practice_images_show_localized_original_source(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.executescript(
-            """
-            CREATE TABLE image_source (
-                image_key TEXT PRIMARY KEY,
-                image_full_name TEXT NOT NULL,
-                image_local_source TEXT,
-                image_original_source TEXT,
-                start_date TEXT,
-                end_date TEXT
-            );
-            INSERT INTO image_source VALUES (
-                'example-image',
-                'Example image',
-                '/question_images/example.jpg',
-                'https://source.example/image',
-                NULL,
-                NULL
-            );
-            CREATE TABLE questions (
-                Key INTEGER PRIMARY KEY,
-                level TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                language TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT,
-                image_key TEXT REFERENCES image_source(image_key)
-            );
-            INSERT INTO questions VALUES (
-                1, 'A', 'Materiaal', 'Harnas', 'NL', 1,
-                'Nederlandse vraag', 'Ja', '[]', 'example-image'
-            );
-            INSERT INTO questions VALUES (
-                2, 'A', 'Equipment', 'Harness', 'EN', 1,
-                'English question', 'Yes', '[]', 'example-image'
-            );
-            """
+        image = {
+            "image_key": "example-image",
+            "image_local_source": "/question_images/example.jpg",
+            "image_original_source": "https://source.example/image",
+        }
+        repository = make_question_repository(
+            {"language": "NL", "question": "Nederlandse vraag", **image},
+            {"language": "EN", "topic": "Equipment", "subtopic": "Harness", "question": "English question", "true_answer": "Yes", **image},
         )
-        conn.commit()
-        conn.close()
 
-        try:
-            for language, expected_attribution, expected_question in (
-                ("NL", "Bron: https://source.example/image", "Nederlandse vraag"),
-                ("EN", "Source: https://source.example/image", "English question"),
-            ):
-                client = app.test_client()
-                with client.session_transaction() as session:
-                    session.update(
-                        {
-                            "language": language,
-                            "level": "A",
-                            "question_amount": 1,
-                            "selected_topics": None,
-                        }
-                    )
-
-                app_module._language_column_cache.clear()
-                with patch.object(app_module, "get_db_path", return_value=db_path):
-                    response = client.get("/exam")
-
-                html = response.get_data(as_text=True)
-                self.assertEqual(response.status_code, 200)
-                self.assertIn(expected_question, html)
-                expected_label, expected_source = expected_attribution.split(": ", 1)
-                self.assertIn(expected_label, html)
-                self.assertIn(expected_source, html)
-                self.assertIn(
-                    '<a href="https://source.example/image" target="_blank" '
-                    'rel="noopener noreferrer">https://source.example/image</a>',
-                    html,
-                )
-                self.assertIn("/static/question_images/example.jpg", html)
-
-                with client.session_transaction() as session:
-                    question_id = session["exam_question_ids"][0]
-                wrong_answer = "Nee" if language == "NL" else "No"
-                with patch.object(app_module, "get_db_path", return_value=db_path):
-                    result_response = client.post(
-                        "/exam",
-                        data=csrf_data(
-                            client, **{f"answer_{question_id}": wrong_answer}
-                        ),
-                    )
-
-                result_html = result_response.get_data(as_text=True)
-                self.assertEqual(result_response.status_code, 200)
-                self.assertIn(expected_label, result_html)
-                self.assertIn(expected_source, result_html)
-                self.assertIn(
-                    '<a href="https://source.example/image" target="_blank" '
-                    'rel="noopener noreferrer">https://source.example/image</a>',
-                    result_html,
-                )
-                self.assertIn("/static/question_images/example.jpg", result_html)
-
-            conn = sqlite3.connect(db_path)
-            conn.execute(
-                "UPDATE image_source SET image_original_source = ?",
-                ("Photographer credit",),
-            )
-            conn.commit()
-            conn.close()
-
+        for language, expected_attribution, expected_question in (
+            ("NL", "Bron: https://source.example/image", "Nederlandse vraag"),
+            ("EN", "Source: https://source.example/image", "English question"),
+        ):
             client = app.test_client()
             with client.session_transaction() as session:
                 session.update(
                     {
-                        "language": "NL",
+                        "language": language,
                         "level": "A",
                         "question_amount": 1,
                         "selected_topics": None,
                     }
                 )
-            app_module._language_column_cache.clear()
-            with patch.object(app_module, "get_db_path", return_value=db_path):
+
+            with patch.object(app_module, "QUESTIONS", repository):
                 response = client.get("/exam")
 
             html = response.get_data(as_text=True)
-            self.assertIn("Photographer credit", html)
-            self.assertNotIn('href="Photographer credit"', html)
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(expected_question, html)
+            expected_label, expected_source = expected_attribution.split(": ", 1)
+            self.assertIn(expected_label, html)
+            self.assertIn(expected_source, html)
+            self.assertIn(
+                '<a href="https://source.example/image" target="_blank" '
+                'rel="noopener noreferrer">https://source.example/image</a>',
+                html,
+            )
+            self.assertIn("/static/question_images/example.jpg", html)
+
+            with client.session_transaction() as session:
+                question_id = session["exam_question_ids"][0]
+            wrong_answer = "Nee" if language == "NL" else "No"
+            with patch.object(app_module, "QUESTIONS", repository):
+                result_response = client.post(
+                    "/exam",
+                    data=csrf_data(
+                        client, **{f"answer_{question_id}": wrong_answer}
+                    ),
+                )
+
+            result_html = result_response.get_data(as_text=True)
+            self.assertEqual(result_response.status_code, 200)
+            self.assertIn(expected_label, result_html)
+            self.assertIn(expected_source, result_html)
+            self.assertIn(
+                '<a href="https://source.example/image" target="_blank" '
+                'rel="noopener noreferrer">https://source.example/image</a>',
+                result_html,
+            )
+            self.assertIn("/static/question_images/example.jpg", result_html)
+
+        credit_repository = make_question_repository(
+            {"question": "Nederlandse vraag", **image, "image_original_source": "Photographer credit"},
+        )
+        client = app.test_client()
+        with client.session_transaction() as session:
+            session.update(
+                {
+                    "language": "NL",
+                    "level": "A",
+                    "question_amount": 1,
+                    "selected_topics": None,
+                }
+            )
+        with patch.object(app_module, "QUESTIONS", credit_repository):
+            response = client.get("/exam")
+
+        html = response.get_data(as_text=True)
+        self.assertIn("Photographer credit", html)
+        self.assertNotIn('href="Photographer credit"', html)
 
     def test_b_exam_image_assets_all_load(self):
         with app.test_request_context("/"):
@@ -1000,195 +877,68 @@ class PracticeFlowTests(unittest.TestCase):
         self.assertTrue(response.headers["Location"].endswith("/practice/free/A"))
 
     def test_free_practice_page_lists_topics_for_selection(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            """
-            CREATE TABLE questions (
-                id INTEGER PRIMARY KEY,
-                level TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT
-            )
-            """
+        repository = make_question_repository(
+            {"topic": "Materiaal", "subtopic": "Harnas", "question": "Q1"},
+            {"topic": "Meteo", "subtopic": "Wind", "question": "Q2"},
         )
-        conn.executemany(
-            "INSERT INTO questions (level, topic, subtopic, is_active, question, true_answer, false_answers) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            [
-                ("A", "Materiaal", "Harnas", 1, "Q1", "Ja", "[]"),
-                ("A", "Meteo", "Wind", 1, "Q2", "Ja", "[]"),
-            ],
-        )
-        conn.commit()
-        conn.close()
 
-        try:
-            with patch.object(app_module, "get_db_path", return_value=db_path):
-                response = app.test_client().get("/practice/free/A")
+        with patch.object(app_module, "QUESTIONS", repository):
+            response = app.test_client().get("/practice/free/A")
 
-            self.assertEqual(response.status_code, 200)
-            html = response.get_data(as_text=True)
-            self.assertIn("Materiaal", html)
-            self.assertIn("Meteo", html)
-            self.assertIn("selected_topics", html)
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+        self.assertEqual(response.status_code, 200)
+        html = response.get_data(as_text=True)
+        self.assertIn("Materiaal", html)
+        self.assertIn("Meteo", html)
+        self.assertIn("selected_topics", html)
 
     def test_fetch_questions_can_limit_to_selected_topics(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            """
-            CREATE TABLE questions (
-                id INTEGER PRIMARY KEY,
-                level TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT
-            )
-            """
+        repository = make_question_repository(
+            {"topic": "Materiaal", "subtopic": "Harnas", "question": "Q1"},
+            {"topic": "Materiaal", "subtopic": "Harnas", "question": "Q2"},
+            {"topic": "Meteo", "subtopic": "Wind", "question": "Q3"},
         )
-        conn.executemany(
-            "INSERT INTO questions (level, topic, subtopic, is_active, question, true_answer, false_answers) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            [
-                ("A", "Materiaal", "Harnas", 1, "Q1", "Ja", "[]"),
-                ("A", "Materiaal", "Harnas", 1, "Q2", "Ja", "[]"),
-                ("A", "Meteo", "Wind", 1, "Q3", "Ja", "[]"),
-            ],
-        )
-        conn.commit()
-        conn.close()
 
-        try:
-            with patch.object(app_module, "get_db_path", return_value=db_path):
-                questions = app_module.fetch_questions("A", 5, selected_topics=["Materiaal"])
+        with patch.object(app_module, "QUESTIONS", repository):
+            questions = app_module.fetch_questions("A", 5, selected_topics=["Materiaal"])
 
-            self.assertEqual(len(questions), 2)
-            self.assertTrue(all(row["topic"] == "Materiaal" for row in questions))
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+        self.assertEqual(len(questions), 2)
+        self.assertTrue(all(row["topic"] == "Materiaal" for row in questions))
 
     def test_selection_balances_topic_and_subtopic_hierarchy(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            """
-            CREATE TABLE questions (
-                id INTEGER PRIMARY KEY,
-                level TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT
+        repository = make_question_repository(*(
+            {"topic": topic, "subtopic": subtopic, "question": f"{subtopic} {index}"}
+            for topic, subtopic in (
+                ("Traffic", "Signals"), ("Traffic", "Rules"),
+                ("Weather", "Wind"), ("Weather", "Clouds"),
             )
-            """
-        )
-        rows = [
-            ("A", "Traffic", "Signals", 1, "Q1", "Ja", "[]"),
-            ("A", "Traffic", "Signals", 1, "Q2", "Ja", "[]"),
-            ("A", "Traffic", "Signals", 1, "Q3", "Ja", "[]"),
-            ("A", "Traffic", "Signals", 1, "Q4", "Ja", "[]"),
-            ("A", "Traffic", "Rules", 1, "Q5", "Ja", "[]"),
-            ("A", "Traffic", "Rules", 1, "Q6", "Ja", "[]"),
-            ("A", "Traffic", "Rules", 1, "Q7", "Ja", "[]"),
-            ("A", "Traffic", "Rules", 1, "Q8", "Ja", "[]"),
-            ("A", "Weather", "Wind", 1, "Q9", "Ja", "[]"),
-            ("A", "Weather", "Wind", 1, "Q10", "Ja", "[]"),
-            ("A", "Weather", "Wind", 1, "Q11", "Ja", "[]"),
-            ("A", "Weather", "Wind", 1, "Q12", "Ja", "[]"),
-            ("A", "Weather", "Clouds", 1, "Q13", "Ja", "[]"),
-            ("A", "Weather", "Clouds", 1, "Q14", "Ja", "[]"),
-            ("A", "Weather", "Clouds", 1, "Q15", "Ja", "[]"),
-            ("A", "Weather", "Clouds", 1, "Q16", "Ja", "[]"),
-        ]
-        conn.executemany(
-            "INSERT INTO questions (level, topic, subtopic, is_active, question, true_answer, false_answers) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            rows,
-        )
-        conn.commit()
-        conn.close()
+            for index in range(4)
+        ))
 
-        try:
-            with patch.object(app_module, "get_db_path", return_value=db_path):
-                counts, selected_total = app_module.get_topic_counts_for_level("A", 8)
+        with patch.object(app_module, "QUESTIONS", repository):
+            counts, selected_total = app_module.get_topic_counts_for_level("A", 8)
 
-            self.assertEqual(selected_total, 8)
-            self.assertEqual(
-                counts,
-                {
-                    "Traffic": {"Signals": 2, "Rules": 2},
-                    "Weather": {"Wind": 2, "Clouds": 2},
-                },
-            )
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+        self.assertEqual(selected_total, 8)
+        self.assertEqual(
+            counts,
+            {
+                "Traffic": {"Signals": 2, "Rules": 2},
+                "Weather": {"Wind": 2, "Clouds": 2},
+            },
+        )
 
     def test_selection_redistributes_questions_from_topics_at_capacity(self):
-        with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_db:
-            db_path = temp_db.name
-
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            """
-            CREATE TABLE questions (
-                id INTEGER PRIMARY KEY,
-                level TEXT,
-                topic TEXT,
-                subtopic TEXT,
-                is_active INTEGER,
-                question TEXT,
-                true_answer TEXT,
-                false_answers TEXT
-            )
-            """
+        repository = make_question_repository(
+            *[{"topic": "Small", "subtopic": "Only", "question": f"Small {index}"} for index in range(2)],
+            *[{"topic": "Large", "subtopic": "Only", "question": f"Large {index}"} for index in range(10)],
         )
-        conn.executemany(
-            """
-            INSERT INTO questions
-                (level, topic, subtopic, is_active, question, true_answer, false_answers)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            [
-                ("A", "Small", "Only", 1, f"Small {index}", "Ja", "[]")
-                for index in range(2)
-            ]
-            + [
-                ("A", "Large", "Only", 1, f"Large {index}", "Ja", "[]")
-                for index in range(10)
-            ],
-        )
-        conn.commit()
-        conn.close()
 
-        try:
-            with patch.object(app_module, "get_db_path", return_value=db_path):
-                counts, selected_total = app_module.get_topic_counts_for_level("A", 8)
+        with patch.object(app_module, "QUESTIONS", repository):
+            counts, selected_total = app_module.get_topic_counts_for_level("A", 8)
 
-            self.assertEqual(selected_total, 8)
-            self.assertEqual(sum(sum(subtopics.values()) for subtopics in counts.values()), 8)
-            self.assertEqual(counts["Small"]["Only"], 2)
-            self.assertEqual(counts["Large"]["Only"], 6)
-        finally:
-            if os.path.exists(db_path):
-                os.remove(db_path)
+        self.assertEqual(selected_total, 8)
+        self.assertEqual(sum(sum(subtopics.values()) for subtopics in counts.values()), 8)
+        self.assertEqual(counts["Small"]["Only"], 2)
+        self.assertEqual(counts["Large"]["Only"], 6)
 
 
 class ContactPageTests(unittest.TestCase):

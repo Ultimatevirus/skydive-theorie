@@ -1,7 +1,8 @@
-"""Shared SQLite connections and initialization from versioned seed data."""
+"""Shared SQLite connections and initialization of METAR reference data."""
 
 import json
 import os
+import re
 import sqlite3
 import time
 from pathlib import Path
@@ -10,18 +11,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_LOCAL_DB = BASE_DIR / "data.db"
 PRODUCTION_DB = Path("/data/data.db")
-DEFAULT_QUESTION_SEED = BASE_DIR / "seed" / "questions.json"
 DEFAULT_METAR_SEED = BASE_DIR / "seed" / "metar_reference.json"
 
-QUESTION_FIELDS = (
-    "Key", "level", "topic", "subtopic", "question", "true_answer",
-    "false_answers", "is_active", "language",
-)
-IMAGE_FIELDS = (
-    "image_key", "image_full_name", "image_local_source",
-    "image_original_source", "start_date", "end_date",
-)
-SOURCE_FIELDS = ("source", "start_date", "end_date")
 WEATHER_FIELDS = ("METAR_abreviation", "NL_definition", "EN_definition")
 ABBREVIATION_FIELDS = (
     "METAR_abreviation", "category", "NL_definition", "EN_definition", "example",
@@ -79,12 +70,13 @@ def _unique_object(pairs):
     return result
 
 
-def _load_json(path):
+def load_seed_json(path):
+    """Read a seed JSON file, rejecting duplicate object keys."""
     with Path(path).open(encoding="utf-8") as seed:
         return json.load(seed, object_pairs_hook=_unique_object)
 
 
-def _validate_record(record, fields, label, required=(), integers=()):
+def validate_record(record, fields, label, required=(), integers=()):
     if not isinstance(record, dict) or set(record) != set(fields):
         raise ValueError(f"{label} must contain exactly: {', '.join(fields)}")
     for field in fields:
@@ -98,54 +90,7 @@ def _validate_record(record, fields, label, required=(), integers=()):
             raise ValueError(f"{label}.{field} must be a string or null")
 
 
-def _validate_seed(question_seed, metar_seed):
-    if not isinstance(question_seed, dict) or set(question_seed) != {
-        "questions", "source_material"
-    }:
-        raise ValueError("Question seed must contain questions and source_material")
-    if not all(isinstance(question_seed[name], list) for name in question_seed):
-        raise ValueError("Question seed collections must be lists")
-
-    sources = {}
-    for source in question_seed["source_material"]:
-        _validate_record(source, SOURCE_FIELDS, "source_material", required=("source",))
-        key = source["source"]
-        if key in sources:
-            raise ValueError(f"Duplicate source_material: {key}")
-        sources[key] = source
-
-    images = {}
-    question_ids = set()
-    for question in question_seed["questions"]:
-        fields = QUESTION_FIELDS + ("image", "source_material")
-        if not isinstance(question, dict) or set(question) != set(fields):
-            raise ValueError(f"Question must contain exactly: {', '.join(fields)}")
-        values = {field: question[field] for field in QUESTION_FIELDS}
-        _validate_record(
-            values, QUESTION_FIELDS, "question", required=("Key",),
-            integers=("Key", "is_active"),
-        )
-        key = question["Key"]
-        if key <= 0 or key in question_ids:
-            raise ValueError(f"Invalid or duplicate question Key: {key}")
-        question_ids.add(key)
-
-        image = question["image"]
-        if image is not None:
-            _validate_record(
-                image, IMAGE_FIELDS, "image",
-                required=("image_key", "image_full_name"),
-            )
-            image_key = image["image_key"]
-            if image_key in images and images[image_key] != image:
-                raise ValueError(f"Conflicting image metadata: {image_key}")
-            images[image_key] = image
-        source = question["source_material"]
-        if source is not None:
-            _validate_record(source, SOURCE_FIELDS, "question.source_material", required=("source",))
-            if sources.get(source["source"]) != source:
-                raise ValueError(f"Missing or conflicting source metadata: {source['source']}")
-
+def _validate_metar_seed(metar_seed):
     if not isinstance(metar_seed, dict) or set(metar_seed) != {
         "metar_weather_codes", "metar_abbreviations"
     }:
@@ -160,14 +105,13 @@ def _validate_seed(question_seed, metar_seed):
         keys = set()
         for record in records:
             required = fields[:-1] if name == "metar_abbreviations" else fields
-            _validate_record(record, fields, name, required=required)
+            validate_record(record, fields, name, required=required)
             if name == "metar_abbreviations" and record["example"] is None:
                 raise ValueError("metar_abbreviations.example must not be null")
             key = record["METAR_abreviation"]
             if key in keys:
                 raise ValueError(f"Duplicate {name} key: {key}")
             keys.add(key)
-    return list(sources.values()), list(images.values())
 
 
 def _quote_identifier(identifier):
@@ -182,73 +126,6 @@ def _insert_records(conn, table, fields, records, ignore=False):
         f"{action} INTO {_quote_identifier(table)} ({columns}) VALUES ({placeholders})",
         ([record[field] for field in fields] for record in records),
     )
-
-
-def _replace_question_tables(conn, question_seed, sources, images):
-    tables = ("questions", "image_source", "source_material")
-    preserved_views = list(conn.execute(
-        "SELECT name, sql FROM sqlite_master WHERE type = 'view' AND sql IS NOT NULL"
-    ))
-    preserved_objects = list(conn.execute(
-        "SELECT type, name, sql FROM sqlite_master "
-        "WHERE type IN ('index', 'trigger') AND tbl_name IN (?, ?, ?) "
-        "AND sql IS NOT NULL AND name != 'question_schema'",
-        tables,
-    ))
-    for name, _ in preserved_views:
-        conn.execute(f"DROP VIEW {_quote_identifier(name)}")
-    for table in tables:
-        conn.execute(f"DROP TABLE IF EXISTS {_quote_identifier(table)}")
-
-    conn.execute("""
-        CREATE TABLE source_material (
-            source TEXT NOT NULL PRIMARY KEY, start_date TEXT, end_date TEXT
-        )
-    """)
-    conn.execute("""
-        CREATE TABLE image_source (
-            image_key TEXT PRIMARY KEY, image_full_name TEXT NOT NULL,
-            image_local_source TEXT, image_original_source TEXT,
-            start_date TEXT, end_date TEXT
-        )
-    """)
-    conn.execute("""
-        CREATE TABLE questions (
-            "Key" INTEGER PRIMARY KEY AUTOINCREMENT, level TEXT, topic TEXT,
-            subtopic TEXT, question TEXT, true_answer TEXT, false_answers TEXT,
-            image_key TEXT REFERENCES image_source(image_key),
-            is_active INTEGER DEFAULT 1,
-            language TEXT DEFAULT 'NL', source TEXT REFERENCES source_material(source)
-        )
-    """)
-    _insert_records(conn, "source_material", SOURCE_FIELDS, sources)
-    _insert_records(conn, "image_source", IMAGE_FIELDS, images)
-    rows = []
-    for question in question_seed["questions"]:
-        row = {field: question[field] for field in QUESTION_FIELDS}
-        row["image_key"] = question["image"]["image_key"] if question["image"] else None
-        row["source"] = (
-            question["source_material"]["source"] if question["source_material"] else None
-        )
-        rows.append(row)
-    _insert_records(conn, "questions", QUESTION_FIELDS + ("image_key", "source"), rows)
-    conn.execute("""
-        CREATE INDEX question_schema ON questions
-        ("Key" ASC, level ASC, topic DESC, subtopic DESC, is_active ASC, language DESC)
-    """)
-    for _, _, sql in preserved_objects:
-        conn.execute(sql)
-    for _, sql in preserved_views:
-        conn.execute(sql)
-    conn.execute("""
-        CREATE VIEW IF NOT EXISTS v_question_amount_by_topic AS
-        SELECT level, topic, COUNT(question) FROM questions GROUP BY level, topic
-    """)
-    conn.execute("""
-        CREATE VIEW IF NOT EXISTS v_question_amount_by_topic_and_subtopic AS
-        SELECT level, topic, subtopic, COUNT(question)
-        FROM questions GROUP BY level, topic, subtopic
-    """)
 
 
 def _initialize_metar_reference(conn, seed):
@@ -272,20 +149,44 @@ def _initialize_metar_reference(conn, seed):
     _insert_records(conn, "metar_abbreviations", ABBREVIATION_FIELDS, seed["metar_abbreviations"], ignore=True)
 
 
-def initialize_database(seed_path=None, database_path=None, metar_seed_path=None):
-    """Synchronize question content and initialize reference data atomically."""
-    question_seed = _load_json(seed_path or DEFAULT_QUESTION_SEED)
-    metar_seed = _load_json(metar_seed_path or DEFAULT_METAR_SEED)
-    sources, images = _validate_seed(question_seed, metar_seed)
+# Question data used to live in these tables; it is now read from
+# seed/questions.json at startup (see question_repository.py).
+LEGACY_QUESTION_TABLES = ("questions", "image_source", "source_material")
+
+
+def _drop_legacy_question_tables(conn):
+    """Remove question tables (and views on them) left by older versions."""
+    pattern = re.compile(
+        r"\b(?:{})\b".format("|".join(LEGACY_QUESTION_TABLES)), re.IGNORECASE
+    )
+    views = conn.execute(
+        "SELECT name, sql FROM sqlite_master WHERE type = 'view'"
+    ).fetchall()
+    for name, sql in views:
+        if sql and pattern.search(sql):
+            conn.execute(f"DROP VIEW IF EXISTS {_quote_identifier(name)}")
+    # Drop the referencing table first so foreign keys never block a drop.
+    for table in LEGACY_QUESTION_TABLES:
+        conn.execute(f"DROP TABLE IF EXISTS {_quote_identifier(table)}")
+    # sqlite_sequence is internal and cannot be dropped; clear the old AUTOINCREMENT row.
+    if conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'sqlite_sequence'"
+    ).fetchone():
+        conn.execute(
+            "DELETE FROM sqlite_sequence WHERE name IN (?, ?, ?)", LEGACY_QUESTION_TABLES
+        )
+
+
+def initialize_database(database_path=None, metar_seed_path=None):
+    """Create the database, remove legacy question tables, and add missing
+    METAR reference data, all in one transaction."""
+    metar_seed = load_seed_json(metar_seed_path or DEFAULT_METAR_SEED)
+    _validate_metar_seed(metar_seed)
     conn = connect_db(path=database_path, configure_journal=True)
     try:
         conn.execute("BEGIN IMMEDIATE")
-        conn.execute("PRAGMA defer_foreign_keys=ON")
-        _replace_question_tables(conn, question_seed, sources, images)
+        _drop_legacy_question_tables(conn)
         _initialize_metar_reference(conn, metar_seed)
-        violations = conn.execute("PRAGMA foreign_key_check").fetchall()
-        if violations:
-            raise sqlite3.IntegrityError(f"Foreign key violations after initialization: {violations}")
         conn.commit()
     except Exception:
         conn.rollback()

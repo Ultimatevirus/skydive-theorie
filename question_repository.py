@@ -1,143 +1,145 @@
-"""Database access for question selection and exam content."""
+"""In-memory question selection, loaded from the versioned JSON seed."""
 
-import os
 import random
-from contextlib import closing
+from pathlib import Path
 
+from db import load_seed_json, validate_record
 from quiz import distribute_question_counts, normalize_language, normalize_selected_topics
 
 
-_LANGUAGE_COLUMN_CACHE = {}
+DEFAULT_QUESTION_SEED = Path(__file__).resolve().parent / "seed" / "questions.json"
+
+QUESTION_FIELDS = (
+    "Key", "level", "topic", "subtopic", "question", "true_answer",
+    "false_answers", "is_active", "language",
+)
+IMAGE_FIELDS = (
+    "image_key", "image_full_name", "image_local_source",
+    "image_original_source", "start_date", "end_date",
+)
+SOURCE_FIELDS = ("source", "start_date", "end_date")
+
+
+def validate_question_seed(seed):
+    """Validate the question seed and return flattened question rows.
+
+    Each row holds the question fields plus ``id`` (the stable ``Key``), the
+    image fields, and ``source``. Invalid or inconsistent seeds raise ValueError.
+    """
+    if not isinstance(seed, dict) or set(seed) != {"questions", "source_material"}:
+        raise ValueError("Question seed must contain questions and source_material")
+    if not all(isinstance(seed[name], list) for name in seed):
+        raise ValueError("Question seed collections must be lists")
+
+    sources = {}
+    for source in seed["source_material"]:
+        validate_record(source, SOURCE_FIELDS, "source_material", required=("source",))
+        key = source["source"]
+        if key in sources:
+            raise ValueError(f"Duplicate source_material: {key}")
+        sources[key] = source
+
+    images = {}
+    rows = []
+    question_ids = set()
+    fields = QUESTION_FIELDS + ("image", "source_material")
+    for question in seed["questions"]:
+        if not isinstance(question, dict) or set(question) != set(fields):
+            raise ValueError(f"Question must contain exactly: {', '.join(fields)}")
+        row = {field: question[field] for field in QUESTION_FIELDS}
+        validate_record(
+            row, QUESTION_FIELDS, "question", required=("Key",),
+            integers=("Key", "is_active"),
+        )
+        key = question["Key"]
+        if key <= 0 or key in question_ids:
+            raise ValueError(f"Invalid or duplicate question Key: {key}")
+        question_ids.add(key)
+
+        image = question["image"]
+        if image is not None:
+            validate_record(
+                image, IMAGE_FIELDS, "image", required=("image_key", "image_full_name"),
+            )
+            image_key = image["image_key"]
+            if image_key in images and images[image_key] != image:
+                raise ValueError(f"Conflicting image metadata: {image_key}")
+            images[image_key] = image
+        source = question["source_material"]
+        if source is not None:
+            validate_record(
+                source, SOURCE_FIELDS, "question.source_material", required=("source",),
+            )
+            if sources.get(source["source"]) != source:
+                raise ValueError(f"Missing or conflicting source metadata: {source['source']}")
+
+        row["id"] = key
+        row["image_key"] = image["image_key"] if image else None
+        row["image_local_source"] = image["image_local_source"] if image else None
+        row["image_original_source"] = image["image_original_source"] if image else None
+        row["source"] = source["source"] if source else None
+        rows.append(row)
+    return rows
+
+
+def load_questions(seed_path=None):
+    """Read and validate the question seed file."""
+    return validate_question_seed(load_seed_json(seed_path or DEFAULT_QUESTION_SEED))
+
+
+def _sort_key(value):
+    """Sort like SQLite: NULL before any text."""
+    return (value is not None, value or "")
 
 
 class QuestionRepository:
-    """Read quiz questions while accommodating older database schemas."""
+    """Select quiz questions from an immutable, in-memory list of question rows."""
 
-    def __init__(self, connection_factory, database_path):
-        self._connection_factory = connection_factory
-        self._database_path = database_path
+    def __init__(self, questions):
+        self._questions = tuple(questions)
 
-    def _database_signature(self):
-        try:
-            stat = os.stat(self._database_path())
-        except OSError:
-            return None
-        return self._database_path(), stat.st_mtime_ns, stat.st_size
+    @classmethod
+    def from_seed(cls, seed_path=None):
+        return cls(load_questions(seed_path))
 
-    def questions_have_language_column(self, conn):
-        signature = self._database_signature()
-        if signature is not None and signature in _LANGUAGE_COLUMN_CACHE:
-            return _LANGUAGE_COLUMN_CACHE[signature]
-
-        columns = conn.execute("PRAGMA table_info(questions)").fetchall()
-        has_column = any(column[1] == "language" for column in columns)
-        if signature is not None:
-            _LANGUAGE_COLUMN_CACHE.clear()
-            _LANGUAGE_COLUMN_CACHE[signature] = has_column
-        return has_column
-
-    def language_filter(self, conn, language, prefix=""):
-        if self.questions_have_language_column(conn):
-            return f" AND {prefix}language = ?", [normalize_language(language)]
-        return "", []
-
-    @staticmethod
-    def question_query_schema(conn):
-        question_columns = {
-            row[1] for row in conn.execute("PRAGMA table_info(questions)").fetchall()
-        }
-        has_image_sources = (
-            "image_key" in question_columns
-            and conn.execute(
-                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'image_source'"
-            ).fetchone()
-            is not None
-        )
-        if has_image_sources:
-            return (
-                "questions.rowid AS id, questions.*, "
-                "image_source.image_local_source AS image_local_source, "
-                "image_source.image_original_source AS image_original_source",
-                "questions LEFT JOIN image_source "
-                "ON image_source.image_key = questions.image_key",
-                "questions.",
-            )
-        return "rowid AS id, *", "questions", ""
+    def _active(self, level, language):
+        language = normalize_language(language)
+        return [
+            row for row in self._questions
+            if row["level"] == level
+            and row.get("is_active", 1) == 1
+            and normalize_language(row.get("language")) == language
+        ]
 
     def get_available_topics(self, level, language="NL"):
-        with closing(self._connection_factory()) as conn:
-            language_clause, language_params = self.language_filter(conn, language)
-            rows = conn.execute(
-                f"""
-                SELECT DISTINCT topic
-                FROM questions
-                WHERE level = ? AND is_active = 1{language_clause}
-                ORDER BY topic ASC
-                """,
-                (level, *language_params),
-            ).fetchall()
-        return [row["topic"] for row in rows]
+        return sorted(
+            {row["topic"] for row in self._active(level, language)}, key=_sort_key
+        )
 
     def get_topic_counts_for_level(
         self, level, amount, selected_topics=None, language="NL"
     ):
         selected_topics = normalize_selected_topics(selected_topics)
-        with closing(self._connection_factory()) as conn:
-            language_clause, language_params = self.language_filter(conn, language)
-            topic_clause = ""
-            topic_params = ()
-            if selected_topics:
-                placeholders = ", ".join("?" for _ in selected_topics)
-                topic_clause = f" AND topic IN ({placeholders})"
-                topic_params = tuple(selected_topics)
-            topic_rows = conn.execute(
-                f"""
-                SELECT topic, subtopic, COUNT(*) AS c
-                FROM questions
-                WHERE level = ?{topic_clause} AND is_active = 1{language_clause}
-                GROUP BY topic, subtopic
-                ORDER BY topic, subtopic
-                """,
-                (level, *topic_params, *language_params),
-            ).fetchall()
-
         available_by_topic = {}
-        for row in topic_rows:
-            available_by_topic.setdefault(row["topic"], {})[row["subtopic"]] = row["c"]
+        for row in sorted(
+            self._active(level, language), key=lambda r: (_sort_key(r["topic"]), _sort_key(r["subtopic"]))
+        ):
+            if selected_topics and row["topic"] not in selected_topics:
+                continue
+            subtopics = available_by_topic.setdefault(row["topic"], {})
+            subtopics[row["subtopic"]] = subtopics.get(row["subtopic"], 0) + 1
         return distribute_question_counts(available_by_topic, amount)
 
     def fetch_questions(self, level, amount, selected_topics=None, language="NL"):
-        selected_topics = normalize_selected_topics(selected_topics)
         topic_counts, selected_total = self.get_topic_counts_for_level(
             level, amount, selected_topics, language
         )
         if selected_total == 0:
             return []
 
-        with closing(self._connection_factory()) as conn:
-            language_clause, language_params = self.language_filter(
-                conn, language, prefix="questions."
-            )
-            select_columns, question_source, column_prefix = self.question_query_schema(
-                conn
-            )
-            topic_names = list(topic_counts)
-            placeholders = ", ".join("?" for _ in topic_names)
-            rows = conn.execute(
-                f"""
-                SELECT {select_columns}
-                FROM {question_source}
-                WHERE {column_prefix}level = ?
-                    AND {column_prefix}topic IN ({placeholders})
-                    AND {column_prefix}is_active = 1{language_clause}
-                """,
-                (level, *topic_names, *language_params),
-            ).fetchall()
-
         rows_by_subtopic = {}
-        for row in rows:
-            key = (row["topic"], row["subtopic"])
-            rows_by_subtopic.setdefault(key, []).append(row)
+        for row in self._active(level, language):
+            rows_by_subtopic.setdefault((row["topic"], row["subtopic"]), []).append(row)
 
         selected_rows = []
         for topic, subtopic_counts in topic_counts.items():
@@ -155,25 +157,5 @@ class QuestionRepository:
         ]
         if not normalized_ids:
             return []
-
-        with closing(self._connection_factory()) as conn:
-            language_clause, language_params = self.language_filter(
-                conn, language, prefix="questions."
-            )
-            select_columns, question_source, column_prefix = self.question_query_schema(
-                conn
-            )
-            placeholders = ", ".join("?" for _ in normalized_ids)
-            rows = conn.execute(
-                f"""
-                SELECT {select_columns}
-                FROM {question_source}
-                WHERE {column_prefix}level = ?
-                    AND {column_prefix}rowid IN ({placeholders})
-                    AND {column_prefix}is_active = 1{language_clause}
-                """,
-                (level, *normalized_ids, *language_params),
-            ).fetchall()
-
-        row_map = {int(row["id"]): row for row in rows}
+        row_map = {row["id"]: row for row in self._active(level, language)}
         return [row_map[item] for item in normalized_ids if item in row_map]

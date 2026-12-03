@@ -273,31 +273,23 @@ def internal_server_error(_error):
     ), 500
 
 
-_language_column_cache = question_repository._LANGUAGE_COLUMN_CACHE
-
-
-
 def get_db_path():
     """Expose the shared database path resolver for tests and callers."""
     return shared_get_db_path()
 
 
 def get_db_connection():
-    """Create and return a SQLite database connection for the quiz data."""
+    """Create and return a SQLite connection for caches, rate limits and status data."""
     return connect_db(path=get_db_path(), row_factory=sqlite3.Row)
 
 
-_QUESTION_REPOSITORY = None
+# Loaded and validated once per process; an invalid seed stops the app from starting.
+QUESTIONS = question_repository.QuestionRepository.from_seed()
 
 
 def _question_repository():
-    """Return the shared repository; late-bound lookups keep patched path/connection hooks effective."""
-    global _QUESTION_REPOSITORY
-    if _QUESTION_REPOSITORY is None:
-        _QUESTION_REPOSITORY = question_repository.QuestionRepository(
-            lambda: get_db_connection(), lambda: get_db_path()
-        )
-    return _QUESTION_REPOSITORY
+    """Return the question repository (looked up at call time so tests can replace it)."""
+    return QUESTIONS
 
 
 def get_available_topics(level, language="NL"):

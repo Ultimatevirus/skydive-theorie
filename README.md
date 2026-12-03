@@ -163,48 +163,36 @@ own temporary containers and network without modifying the running stack.
 
 Concurrency: production runs 2 `app` replicas (2 Gunicorn workers x 6 threads each, tunable with `GUNICORN_PROCESSES`/`GUNICORN_THREADS`), sized for a 4-core host. Traefik compresses responses and routes `/static/` to a small `static` nginx container, so neither consumes Gunicorn threads. The `static` service is always built from the checked-out repository, even with `compose.production.image.yml`. Repeated wrong access-gate codes are throttled per client IP (5 per minute, tracked in the shared SQLite database so it holds across workers and replicas) instead of sleeping the request thread. The client IP comes from `X-Forwarded-For` via `ProxyFix`; in production one trusted proxy hop (Traefik) is assumed, adjustable with `TRUSTED_PROXY_COUNT`.
 
-The persistent `app-data` volume contains `/data/data.db`. The app image contains
-text seeds, not a SQLite database. Before Gunicorn starts, `docker-entrypoint.sh`
-creates or updates the database from the seeds in one transaction. The running
-app reads SQLite only.
+Exam questions are not stored in the database. `seed/questions.json` is baked
+into the app image, and each app process loads it into memory at startup
+(`question_repository.py`). The file is validated on load; conflicting metadata
+or an invalid seed prevents the app from starting. Question IDs (`Key`) must
+remain stable and must never be renumbered or reused, because practice sessions
+store them. Each question includes its image and source metadata; source
+metadata is also listed in the top-level `source_material` collection, including
+sources not yet used by a question. Update every occurrence of shared metadata
+consistently. To change questions, edit the JSON and redeploy (or restart the
+local app).
 
-`seed/questions.json` is authoritative for questions, images, and source
-material: changes and deletions are applied on startup, overwriting direct edits
-to these tables. Question IDs (`Key`) must remain stable and must never be
-renumbered or reused. Each question includes its image and source metadata;
-source metadata is also listed in the top-level `source_material` collection,
-including sources not yet used by a question. Update every occurrence of shared
-metadata consistently. Conflicting metadata or invalid seeds prevent startup.
+The persistent `app-data` volume contains `/data/data.db`, which holds runtime
+data shared by all workers and replicas: METAR and TAF caches, KNMI quota
+tracking, access-gate and contact-form rate limits, system status, and the METAR
+reference tables. Before Gunicorn starts, `docker-entrypoint.sh` runs
+`python -m db`, which creates the database if needed and adds missing entries
+from `seed/metar_reference.json`; existing reference entries are preserved.
+For local Python development without Docker, run `python -m db` once before
+starting the app; it initializes `data.db`, or the path specified by `DB_PATH`.
 
-`seed/metar_reference.json` initializes the METAR reference tables. Existing
-reference entries are preserved and missing seed entries are added. METAR and
-TAF caches, rate limits, and other unrelated runtime data remain in the volume.
-For local Python development without Docker, run `python -m db` before starting
-the app; it initializes `data.db`, or the path specified by `DB_PATH`. Re-run it
-to apply seed changes.
+Databases created by older versions contain `questions`, `image_source` and
+`source_material` tables. `python -m db` drops them (and any views on them) on
+the next startup. Rolling back to an older image still works: its entrypoint
+recreates those tables from its own seed.
 
-Before upgrading an existing deployment, back up SQLite using its online backup
-API (which includes committed WAL data). For example, with the old production
-app running and no existing file at the backup path:
-
-```powershell
-docker compose -f compose.production.yml exec -T app python -c "import sqlite3; src=sqlite3.connect('/data/data.db'); dst=sqlite3.connect('/data/data.db.pre-json-backup'); src.backup(dst); dst.close(); src.close()"
-```
-
-Keep a copy of that backup outside the volume. To deploy question changes, stop
-all old app replicas before starting the new image; otherwise an old image can
-reapply its older seed to the shared database. This causes a brief interruption:
-
-```powershell
-docker compose -f compose.production.yml stop app
-docker compose -f compose.production.yml up -d --build --remove-orphans
-```
-
-For immutable images, use the same stop step with both Compose files and then
-pull and start the new image using the image override. Local Compose deployments
-should similarly stop the app before rebuilding it. Existing practice sessions
-store question IDs, so changing or deleting questions during deployment may
-affect exams already in progress.
+Because each image carries its own questions, old and new app replicas can run
+side by side during a deployment. The `stop app` step in the commands above is
+no longer needed to protect question data. Existing practice sessions store
+question IDs, so changing or deleting questions may affect exams already in
+progress.
 
 ### KNMI METAR configuration
 
