@@ -47,6 +47,8 @@ modules.
 
 The default Compose file builds the application locally and starts Flask behind Traefik. Local defaults use ports `8080` and `8443` with Traefik's development certificate. It also publishes Gunicorn directly on `APP_PORT` (default `5000`), bypassing Traefik and its rate limits; restrict access to this port with a firewall and do not use this Compose file as a public production deployment.
 
+Windows (PowerShell):
+
 ```powershell
 Copy-Item .env.example .env
 $env:TRAEFIK_HOST = "skydive-theorie.localhost"
@@ -55,9 +57,21 @@ $env:TRAEFIK_HTTPS_PORT = "8443"
 docker compose up --build -d
 ```
 
+Linux (bash):
+
+```bash
+cp .env.example .env
+export TRAEFIK_HOST="skydive-theorie.localhost"
+export TRAEFIK_HTTP_PORT="8080"
+export TRAEFIK_HTTPS_PORT="8443"
+docker compose up --build -d
+```
+
+On Linux, prefix the `docker` commands with `sudo` if your user is not in the `docker` group.
+
 Open `https://skydive-theorie.localhost:8443`. Your browser may show a certificate warning because this is local TLS. View logs or stop the stack with:
 
-```powershell
+```bash
 docker compose logs -f
 docker compose down
 ```
