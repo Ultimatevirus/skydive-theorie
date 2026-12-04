@@ -540,9 +540,12 @@ def oefenen():
 @app.route("/oefenen/<category>")
 def practice_category(category):
     """Render a practice category page."""
+    if category == "regelementen":
+        # Old, misspelled URL; keep existing links and search results working.
+        return redirect(url_for("practice_category", category="reglementen"), 301)
     categories = {
         "algemeen": "Algemeen",
-        "regelementen": "Regelementen",
+        "reglementen": "Reglementen",
         "meteo": "Meteo",
         "material": "Materiaal",
     }

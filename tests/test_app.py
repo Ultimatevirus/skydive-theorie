@@ -196,10 +196,14 @@ class PracticeFlowTests(unittest.TestCase):
         self.assertNotIn('href="/metar"', html)
         self.assertIn('href="/oefenen/meteo"', html)
         self.assertEqual(html.count("No exercises available"), 3)
-        for category in ("algemeen", "regelementen", "material"):
+        for category in ("algemeen", "reglementen", "material"):
             category_response = client.get(f"/oefenen/{category}")
             self.assertEqual(category_response.status_code, 200)
             self.assertIn("No exercises available", category_response.get_data(as_text=True))
+
+        old_url = client.get("/oefenen/regelementen")
+        self.assertEqual(old_url.status_code, 301)
+        self.assertTrue(old_url.headers["Location"].endswith("/oefenen/reglementen"))
 
         meteo = client.get("/oefenen/meteo")
         self.assertEqual(meteo.status_code, 200)
@@ -501,7 +505,7 @@ class PracticeFlowTests(unittest.TestCase):
         self.assertEqual(learn_response.status_code, 200)
         self.assertIn("general knowledge, regulations, equipment, and weather", learn_html)
         self.assertIn("Regulations cover the safety rules and requirements that apply", learn_html)
-        self.assertNotIn("Regelementen", learn_html)
+        self.assertNotIn("Reglementen", learn_html)
 
     def test_home_and_study_resources_are_localized(self):
         client = app.test_client()
