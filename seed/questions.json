@@ -3,13 +3,18 @@
     {
       "Key": 1,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Hoofdbescherming",
-      "question": "Mag je met een A brevet een zachte helm dragen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Mag je met een A brevet een zachte helm dragen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -22,11 +27,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Wingsuit",
-      "question": "Wat is de eerste 25 sprongen verplicht als je net begint met wingsuiten?",
-      "true_answer": "Een RSL",
-      "false_answers": "[een koepel van >170sqft, een camera, 2 visuele hoogtemeters]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is de eerste 25 sprongen verplicht als je net begint met wingsuiten?",
+          "true_answer": "Een RSL",
+          "false_answers": [
+            "een koepel van >170sqft",
+            "een camera",
+            "2 visuele hoogtemeters"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -39,11 +51,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Brevet bevoegdheden",
-      "question": "Moet iemand met een A brevet elke 3 maanden een harnastest doen om te mogen springen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Moet iemand met een A brevet elke 3 maanden een harnastest doen om te mogen springen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -56,11 +73,19 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Kompasroos",
-      "question": "Een parachutist met een exitgewicht van 80kg wil een nieuwe koepel kopen, hij heeft 120 sprongen. Hoe groot moet de koepel minimaal zijn?",
-      "true_answer": "150sqft",
-      "false_answers": "[135sqft, 190sqft, 120sqft, 170sqft, 190sqft]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een parachutist met een exitgewicht van 80kg wil een nieuwe koepel kopen, hij heeft 120 sprongen. Hoe groot moet de koepel minimaal zijn?",
+          "true_answer": "150sqft",
+          "false_answers": [
+            "135sqft",
+            "190sqft",
+            "120sqft",
+            "170sqft"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-B",
@@ -73,11 +98,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Camera",
-      "question": "Een parachutist wil voor het eerst met een camera gaan springen, wat is volgens het BVR niet verplicht?",
-      "true_answer": "Een RSL",
-      "false_answers": "[Toestemming van de instructeur, 50 sprongen in de desbetreffende discipline, 200 vrijeval sprongen]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een parachutist wil voor het eerst met een camera gaan springen, wat is volgens het BVR niet verplicht?",
+          "true_answer": "Een RSL",
+          "false_answers": [
+            "Toestemming van de instructeur",
+            "50 sprongen in de desbetreffende discipline",
+            "200 vrijeval sprongen"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -86,11 +118,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Fronten",
-      "question": "Klopt de volgende stelling?: Een warmtefront komt (na de frontpassage) meestal gepaard met goed (spring)weer.",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Klopt de volgende stelling?: Een warmtefront komt (na de frontpassage) meestal gepaard met goed (spring)weer.",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -99,11 +136,21 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Handhavingsmaatregelen",
-      "question": "Een instructeur legt als handhavingsmaatregel een korte onderbreking op, wat is de maximaal toegestane duur?",
-      "true_answer": "2 weken",
-      "false_answers": "[24 uur, 3 weken, 6 weken, 1 week, 5 dagen, 48 uur]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een instructeur legt als handhavingsmaatregel een korte onderbreking op, wat is de maximaal toegestane duur?",
+          "true_answer": "2 weken",
+          "false_answers": [
+            "24 uur",
+            "3 weken",
+            "6 weken",
+            "1 week",
+            "5 dagen",
+            "48 uur"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -116,11 +163,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Kompasroos",
-      "question": "Een hulpinstructeur geeft je na een uitgebreide briefing toestemming om met een koepel te springen die een maat kleiner is dan wat de kompasroos voorschrijft, mag dit?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een hulpinstructeur geeft je na een uitgebreide briefing toestemming om met een koepel te springen die een maat kleiner is dan wat de kompasroos voorschrijft, mag dit?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-B",
@@ -133,11 +185,20 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Drukgebieden",
-      "question": "Wat geven de paarse lijnen in deze afbeelding aan?",
-      "true_answer": "Een occlusiefront",
-      "false_answers": "[Een warmtefront, een trog, een koufront, een hogedrukgebied, een lagedrukgebied]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat geven de paarse lijnen in deze afbeelding aan?",
+          "true_answer": "Een occlusiefront",
+          "false_answers": [
+            "Een warmtefront",
+            "een trog",
+            "een koufront",
+            "een hogedrukgebied",
+            "een lagedrukgebied"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/pressure_areas.webp",
         "image_full_name": "pressure_areas.webp",
@@ -153,11 +214,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "METAR",
-      "question": "Is de volgende METAR uitgegeven voor Schiphol?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is de volgende METAR uitgegeven voor Schiphol?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/metar_eham.webp",
         "image_full_name": "metar_eham.webp",
@@ -173,11 +239,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Openingssystemen",
-      "question": "Maakt een container met een BOC openingssysteem gebruik van een ripcord?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Maakt een container met een BOC openingssysteem gebruik van een ripcord?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -186,11 +257,20 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Openingssystemen",
-      "question": "Welk onderdeel is GEEN standaard onderdeel van een static line set?",
-      "true_answer": "Ripcord",
-      "false_answers": "[bag, flexpin, aad, static-line,  rsl]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welk onderdeel is GEEN standaard onderdeel van een static line set?",
+          "true_answer": "Ripcord",
+          "false_answers": [
+            "bag",
+            "flexpin",
+            "aad",
+            "static-line",
+            "rsl"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -199,11 +279,19 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "METAR",
-      "question": "Waar waait het het hardst?",
-      "true_answer": "K13-A",
-      "false_answers": "[Amsterdam/Schiphol, Vlieland, Lelystad, Leeuwarden]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Waar waait het het hardst?",
+          "true_answer": "K13-A",
+          "false_answers": [
+            "Amsterdam/Schiphol",
+            "Vlieland",
+            "Lelystad",
+            "Leeuwarden"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/metar_5.webp",
         "image_full_name": "metar_5.webp",
@@ -219,11 +307,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Bijzondere sprongen",
-      "question": "Je hebt net je A brevet. Mag je (met toestemming van de instructeur) deelnemen aan een ballonsprong?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt net je A brevet. Mag je (met toestemming van de instructeur) deelnemen aan een ballonsprong?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -234,13 +327,21 @@
     {
       "Key": 15,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Observatiesprongen",
-      "question": "Je wilt een observatiesprong maken, welke van de volgende elementen is VERPLICHT?",
-      "true_answer": "100 formatiesprongen",
-      "false_answers": "[Een goede camera, hogere openingshoogte, een FF-1 licentie, <12 knopen wind]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je wilt een observatiesprong maken, welke van de volgende elementen is VERPLICHT?",
+          "true_answer": "100 formatiesprongen",
+          "false_answers": [
+            "Een goede camera",
+            "hogere openingshoogte",
+            "een FF-1 licentie",
+            "<12 knopen wind"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -253,11 +354,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Volgens artikel 302 moet een logboek:",
-      "true_answer": "Met pen naar waarheid worden ingevuld",
-      "false_answers": "[Met potlood worden ingevuld zodat fouten gecorrigeerd kunnen worden, Digitaal worden bijgehouden, Door een instructeur worden ingevuld]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Volgens artikel 302 moet een logboek:",
+          "true_answer": "Met pen naar waarheid worden ingevuld",
+          "false_answers": [
+            "Met potlood worden ingevuld zodat fouten gecorrigeerd kunnen worden",
+            "Digitaal worden bijgehouden",
+            "Door een instructeur worden ingevuld"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -270,11 +378,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Welke van onderstaande gegevens is niet verplicht volgens artikel 302?",
-      "true_answer": "Gebruikte hoofdparachute",
-      "false_answers": "[Vrijevalduur (indien van toepassing), Soort sprong, Volgnummer]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke van onderstaande gegevens is niet verplicht volgens artikel 302?",
+          "true_answer": "Gebruikte hoofdparachute",
+          "false_answers": [
+            "Vrijevalduur (indien van toepassing)",
+            "Soort sprong",
+            "Volgnummer"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -285,13 +400,18 @@
     {
       "Key": 18,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Windlimieten",
-      "question": "Een springer heeft in totaal 3 sprongen gemaakt. Mag hij volgens het BVR springen als de grondwind 6 m/s bedraagt?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer heeft in totaal 3 sprongen gemaakt. Mag hij volgens het BVR springen als de grondwind 6 m/s bedraagt?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -302,13 +422,18 @@
     {
       "Key": 19,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Windlimieten",
-      "question": "Een springer heeft in totaal 75 sprongen gemaakt. Mag hij volgend het BVR springen als de grondwind 10 m/s bedraagt?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer heeft in totaal 75 sprongen gemaakt. Mag hij volgend het BVR springen als de grondwind 10 m/s bedraagt?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -321,11 +446,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Camera",
-      "question": "Vanaf hoeveel vrijevalsprongen mag een sportparachutist volgens het BVR een camera gebruiken, mits aan alle overige voorwaarden wordt voldaan?",
-      "true_answer": "200",
-      "false_answers": "[150, 175, 250]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Vanaf hoeveel vrijevalsprongen mag een sportparachutist volgens het BVR een camera gebruiken, mits aan alle overige voorwaarden wordt voldaan?",
+          "true_answer": "200",
+          "false_answers": [
+            "150",
+            "175",
+            "250"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -338,11 +470,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Camera",
-      "question": "Een springer heeft 205 vrijevalsprongen, een B-brevet, 60 sprongen in de discipline, een hoorbare hoogtemeter en schriftelijke toestemming van de instructeur. Mag hij een camera gebruiken?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer heeft 205 vrijevalsprongen, een B-brevet, 60 sprongen in de discipline, een hoorbare hoogtemeter en schriftelijke toestemming van de instructeur. Mag hij een camera gebruiken?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -355,11 +492,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Camera",
-      "question": "Een springer heeft 205 vrijevalsprongen, een B-brevet, 25 sprongen in de discipline, een hoorbare hoogtemeter en schriftelijke toestemming van de verantwoordelijke instructeur. Mag hij een camera gebruiken?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer heeft 205 vrijevalsprongen, een B-brevet, 25 sprongen in de discipline, een hoorbare hoogtemeter en schriftelijke toestemming van de verantwoordelijke instructeur. Mag hij een camera gebruiken?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -372,11 +514,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Wingsuit",
-      "question": "Wat is vereist voor de eerste wingsuitsprong?",
-      "true_answer": "B-brevet en minimaal 200 vrijevalsprongen",
-      "false_answers": "[Alleen 200 sprongen, C-brevet, Alleen toestemming van de instructeur]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is vereist voor de eerste wingsuitsprong?",
+          "true_answer": "B-brevet en minimaal 200 vrijevalsprongen",
+          "false_answers": [
+            "Alleen 200 sprongen",
+            "C-brevet",
+            "Alleen toestemming van de instructeur"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -389,11 +538,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Wingsuit",
-      "question": "Gedurende de eerste 25 wingsuitsprongen bedraagt de maximale wingload:",
-      "true_answer": "1.3",
-      "false_answers": "[1.2, 1.4, 1.5]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Gedurende de eerste 25 wingsuitsprongen bedraagt de maximale wingload:",
+          "true_answer": "1.3",
+          "false_answers": [
+            "1.2",
+            "1.4",
+            "1.5"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -406,11 +562,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Wingsuit",
-      "question": "Gedurende de eerste 50 wingsuitsprongen moet de springer beschikken over:",
-      "true_answer": "Een RSL die correct is aangesloten",
-      "false_answers": "[Een camera, Een reserve ≤120 ft², Een C-brevet]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Gedurende de eerste 50 wingsuitsprongen moet de springer beschikken over:",
+          "true_answer": "Een RSL die correct is aangesloten",
+          "false_answers": [
+            "Een camera",
+            "Een reserve ≤120 ft²",
+            "Een C-brevet"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -423,11 +586,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Wingsuit",
-      "question": "Welke AAD is volgens het BVR niet toegestaan voor wingsuit sprongen?",
-      "true_answer": "Mechanische AAD",
-      "false_answers": "[Vigil, Cypres, M2]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke AAD is volgens het BVR niet toegestaan voor wingsuit sprongen?",
+          "true_answer": "Mechanische AAD",
+          "false_answers": [
+            "Vigil",
+            "Cypres",
+            "M2"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -440,11 +610,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Wingsuit",
-      "question": "Welke openingssysteem is verplicht voor wingsuit sprongen?",
-      "true_answer": "Throw-out (BOC)",
-      "false_answers": "[Ripcord, Spring-loaded pilot chute, Pull-out]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke openingssysteem is verplicht voor wingsuit sprongen?",
+          "true_answer": "Throw-out (BOC)",
+          "false_answers": [
+            "Ripcord",
+            "Spring-loaded pilot chute",
+            "Pull-out"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -455,13 +632,20 @@
     {
       "Key": 28,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Bijzondere sprongen",
-      "question": "Een springer wil een observatiesprong uitvoeren. Welke combinatie is juist?",
-      "true_answer": "Minimaal 100 formatiesprongen én toestemming van de verantwoordelijke instructeur",
-      "false_answers": "[C-brevet en 200 sprongen, B-brevet en 200 sprongen, Toestemming van de instructeur en een RSL]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer wil een observatiesprong uitvoeren. Welke combinatie is juist?",
+          "true_answer": "Minimaal 100 formatiesprongen én toestemming van de verantwoordelijke instructeur",
+          "false_answers": [
+            "C-brevet en 200 sprongen",
+            "B-brevet en 200 sprongen",
+            "Toestemming van de instructeur en een RSL"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -472,13 +656,18 @@
     {
       "Key": 29,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Veiligheidsvoorschriften",
-      "question": "Is voor een nachtsprong is een verlichte hoogtemeter én één of meer indicatielampen verplicht?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is voor een nachtsprong is een verlichte hoogtemeter én één of meer indicatielampen verplicht?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -489,13 +678,18 @@
     {
       "Key": 30,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Veiligheidsvoorschriften",
-      "question": "Moeten bij een geplande watersprong (onder andere) alle deelnemers kunnen zwemmen en beschikken over een functionerend reddingsmiddel?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Moeten bij een geplande watersprong (onder andere) alle deelnemers kunnen zwemmen en beschikken over een functionerend reddingsmiddel?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -508,11 +702,17 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Wingload",
-      "question": "Een springer heeft een exitgewicht van 90 kg en springt een 190 ft² hoofdparachute. Wat is de wingload?",
-      "true_answer": "1.04",
-      "false_answers": "[0.94, 1.04, 1.25]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer heeft een exitgewicht van 90 kg en springt een 190 ft² hoofdparachute. Wat is de wingload?",
+          "true_answer": "1.04",
+          "false_answers": [
+            "0.94",
+            "1.25"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-B",
@@ -525,11 +725,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Kompasroos",
-      "question": "Volgens de wingloadtabel in het BVR heeft een springer 90 sprongen. De berekende wingload is 1,04. Mag hij hiermee springen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Volgens de wingloadtabel in het BVR heeft een springer 90 sprongen. De berekende wingload is 1,04. Mag hij hiermee springen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-B",
@@ -542,11 +747,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Camera",
-      "question": "Een springer heeft 199 vrijevalsprongen, een B-brevet, 100 sprongen in de discipline, een hoorbare hoogtemeter en schriftelijke toestemming van de verantwoordelijke instructeur. Mag hij volgens het BVR een camera dragen?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer heeft 199 vrijevalsprongen, een B-brevet, 100 sprongen in de discipline, een hoorbare hoogtemeter en schriftelijke toestemming van de verantwoordelijke instructeur. Mag hij volgens het BVR een camera dragen?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -559,11 +769,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Wolken",
-      "question": "Is deze wolk een CB?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is deze wolk een CB?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/cb.webp",
         "image_full_name": "cb.webp",
@@ -579,11 +794,21 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Wolken",
-      "question": "Wat voor wolk is dit?",
-      "true_answer": "CB",
-      "false_answers": "[Cumulus, stratus, altostratus, cirrus, altocumulus, altostratus, cirrocumulus]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat voor wolk is dit?",
+          "true_answer": "CB",
+          "false_answers": [
+            "Cumulus",
+            "stratus",
+            "altostratus",
+            "cirrus",
+            "altocumulus",
+            "cirrocumulus"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/cb.webp",
         "image_full_name": "cb.webp",
@@ -599,11 +824,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Drukgebieden",
-      "question": "Draait de lucht rond het lage drukgebied tegen de klok in?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Draait de lucht rond het lage drukgebied tegen de klok in?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/pressure_areas.webp",
         "image_full_name": "pressure_areas.webp",
@@ -619,11 +849,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Afwerpsysteem",
-      "question": "Hebben de twee gele kabels die aan het afwerpkussentje zitten dezelfde lengte?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Hebben de twee gele kabels die aan het afwerpkussentje zitten dezelfde lengte?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -632,11 +867,19 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Drukgebieden",
-      "question": "Welke kant draait de lucht rond het lage drukgebied op?",
-      "true_answer": "Tegen de klok in",
-      "false_answers": "[rechts, constant, links, met de klok mee]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke kant draait de lucht rond het lage drukgebied op?",
+          "true_answer": "Tegen de klok in",
+          "false_answers": [
+            "rechts",
+            "constant",
+            "links",
+            "met de klok mee"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/pressure_areas.webp",
         "image_full_name": "pressure_areas.webp",
@@ -652,11 +895,19 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Afwerpsysteem",
-      "question": "Welke van de volgende stellingen klopt NIET?",
-      "true_answer": "De 2 gele kabels verbonden aan het afwerpkussentje zijn even lang",
-      "false_answers": "[Een pilot chute met kill line moet gecockt worden voor het packen, niet elke container heeft dezelfde sluitvolgorde, de hoofdkoepel heeft geen luchtwaardigheidsverklaring nodig, een reservekoepel moet elke 6 maanden gepackt worden door een rigger]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke van de volgende stellingen klopt NIET?",
+          "true_answer": "De 2 gele kabels verbonden aan het afwerpkussentje zijn even lang",
+          "false_answers": [
+            "Een pilot chute met kill line moet gecockt worden voor het packen",
+            "niet elke container heeft dezelfde sluitvolgorde",
+            "de hoofdkoepel heeft geen luchtwaardigheidsverklaring nodig",
+            "een reservekoepel moet elke 6 maanden gepackt worden door een rigger"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -665,11 +916,18 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Fronten",
-      "question": "Welke effecten heeft een koufront?",
-      "true_answer": "Een snelle overgang (vaak met regen en wolken) gevolgd door goed springweer",
-      "false_answers": "[een langzame overgang gevolgd door slecht weer, een langzame overgang gevolgd door goed weer, een snelle overgang gevolgd door slecht weer]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke effecten heeft een koufront?",
+          "true_answer": "Een snelle overgang (vaak met regen en wolken) gevolgd door goed springweer",
+          "false_answers": [
+            "een langzame overgang gevolgd door slecht weer",
+            "een langzame overgang gevolgd door goed weer",
+            "een snelle overgang gevolgd door slecht weer"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -678,11 +936,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Alcohol",
-      "question": "Je hebt een feest waarbij je een biertje drinkt. Mag je na 8 uur weer springen?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een feest waarbij je een biertje drinkt. Mag je na 8 uur weer springen?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -695,11 +958,22 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Alcohol",
-      "question": "Je hebt de avond voor een springdag gedronken. Hoe lang moet je minimaal wachten (sinds de laatste consumptie) tot je weer mag springen?",
-      "true_answer": "10 uur",
-      "false_answers": "[24 uur, 8 uur, 12 uur, 48 uur, 4 uur, 6 uur, 1 uur]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt de avond voor een springdag gedronken. Hoe lang moet je minimaal wachten (sinds de laatste consumptie) tot je weer mag springen?",
+          "true_answer": "10 uur",
+          "false_answers": [
+            "24 uur",
+            "8 uur",
+            "12 uur",
+            "48 uur",
+            "4 uur",
+            "6 uur",
+            "1 uur"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -712,11 +986,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Wolken",
-      "question": "Is een cirrocumulus wolk hoger dan een altocumulus wolk?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is een cirrocumulus wolk hoger dan een altocumulus wolk?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -725,11 +1004,22 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Wolken",
-      "question": "Wat voor wolken zijn dit?",
-      "true_answer": "Altocumulus",
-      "false_answers": "[cumulus, stratus, altostratus, cirus, mist, cb, cirrostratus]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat voor wolken zijn dit?",
+          "true_answer": "Altocumulus",
+          "false_answers": [
+            "cumulus",
+            "stratus",
+            "altostratus",
+            "cirrus",
+            "mist",
+            "cb",
+            "cirrostratus"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/altocumulus.webp",
         "image_full_name": "altocumulus.webp",
@@ -745,11 +1035,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "AAD",
-      "question": "Moet je je AAD en hoogtemeter aanpassen als de dropzone op een andere hoogte is t.a.v. het vliegveld waar je opstijgt?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Moet je je AAD en hoogtemeter aanpassen als de dropzone op een andere hoogte is t.a.v. het vliegveld waar je opstijgt?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -758,24 +1053,38 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "AAD",
-      "question": "Je wilt landen op een dropzone die 100ft hoger ligt dan het vliegveld waar je opsteigt. Welke offset stel je in op je AAD en digitale hoogtemeter?",
-      "true_answer": "+100ft op de AAD en -100ft op de hoogtemeter",
-      "false_answers": "[+100ft op de aad, -100ft op beide, +100ft op beide, 0 op beide, +100ft op de hoogtemeter]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je wilt landen op een dropzone die 100ft hoger ligt dan het vliegveld waar je opsteigt. Welke offset stel je in op je AAD en digitale hoogtemeter?",
+          "true_answer": "+100ft op de AAD en -100ft op de hoogtemeter",
+          "false_answers": [
+            "+100ft op de aad",
+            "-100ft op beide",
+            "+100ft op beide",
+            "0 op beide",
+            "+100ft op de hoogtemeter"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
     {
       "Key": 47,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Kledingsvoorschriften",
-      "question": "Een springer heeft een A brevet en wil (met toesteming van een I) springen in een 2 delig pak. Mag dit?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer heeft een A brevet en wil (met toesteming van een I) springen in een 2 delig pak. Mag dit?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -786,13 +1095,20 @@
     {
       "Key": 48,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Kledingsvoorschriften",
-      "question": "Welk kledingsvoorschrift is volgens het BVR het belangrijkste voor een springer met een B brevet?",
-      "true_answer": "Het dragen van een bril en handschoenen als het  vriest op afspringhoogte",
-      "false_answers": "[het dragen van een eendelig pak, een harde helm, het dragen van een full-face helm]\r\n",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welk kledingsvoorschrift is volgens het BVR het belangrijkste voor een springer met een B brevet?",
+          "true_answer": "Het dragen van een bril en handschoenen als het  vriest op afspringhoogte",
+          "false_answers": [
+            "het dragen van een eendelig pak",
+            "een harde helm",
+            "het dragen van een full-face helm"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -805,11 +1121,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Mag iedereen zijn eigen sprongen aftekenen in zijn eigen logboek?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Mag iedereen zijn eigen sprongen aftekenen in zijn eigen logboek?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -822,11 +1143,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Vanaf welk brevet mag je je eigen logboek tekenen?",
-      "true_answer": "C",
-      "false_answers": "[A,B,D]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Vanaf welk brevet mag je je eigen logboek tekenen?",
+          "true_answer": "C",
+          "false_answers": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -839,11 +1167,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Gezondheid",
-      "question": "Is de medische eigen verklaring 2 jaar geldig?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is de medische eigen verklaring 2 jaar geldig?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -856,11 +1189,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Gezondheid",
-      "question": "Vanaf het B brevet moet je:",
-      "true_answer": "Niks, je moet zelf een inschatting maken over je medische geschiktheid voor parachutespringen",
-      "false_answers": "[een eigen verklaring invullen, een medische keuring ondergaan, B-brevetters of hoger zijn vrijgesteld van enige vorm van medische keuring]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Vanaf het B brevet moet je:",
+          "true_answer": "Niks, je moet zelf een inschatting maken over je medische geschiktheid voor parachutespringen",
+          "false_answers": [
+            "een eigen verklaring invullen",
+            "een medische keuring ondergaan",
+            "B-brevetters of hoger zijn vrijgesteld van enige vorm van medische keuring"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -871,13 +1211,18 @@
     {
       "Key": 53,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Windlimieten",
-      "question": "Mag een springer met 201 sprongem met 19 knopen wind springen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Mag een springer met 201 sprongem met 19 knopen wind springen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -888,13 +1233,23 @@
     {
       "Key": 54,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Windlimieten",
-      "question": "Vanaf hoeveel sprongen gelden er geen windlimieten meer volgens het BVR?",
-      "true_answer": "200",
-      "false_answers": "[50,100,200,500,1000,400,600]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Vanaf hoeveel sprongen gelden er geen windlimieten meer volgens het BVR?",
+          "true_answer": "200",
+          "false_answers": [
+            "50",
+            "100",
+            "500",
+            "1000",
+            "400",
+            "600"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -905,13 +1260,18 @@
     {
       "Key": 55,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Currency eisen",
-      "question": "Je hebt een A brevet en je hebt 4 maanden niet gesprongen. Moet je een herhalingsopleiding doen om weer te mogen springen?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een A brevet en je hebt 4 maanden niet gesprongen. Moet je een herhalingsopleiding doen om weer te mogen springen?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -922,13 +1282,22 @@
     {
       "Key": 56,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Currency eisen",
-      "question": "Je hebt een B brevet. Wat moet je na 8 maanden niet springen krijgen?",
-      "true_answer": "Een (of meer) aangepaste sprongen na overleg met een instructeur",
-      "false_answers": "[een herhalingsopleiding, een basisopleiding, een circuit briefing, theoretische instructie, een herintreedgesprek]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een B brevet. Wat moet je na 8 maanden niet springen krijgen?",
+          "true_answer": "Een (of meer) aangepaste sprongen na overleg met een instructeur",
+          "false_answers": [
+            "een herhalingsopleiding",
+            "een basisopleiding",
+            "een circuit briefing",
+            "theoretische instructie",
+            "een herintreedgesprek"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -939,13 +1308,18 @@
     {
       "Key": 57,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Droppen",
-      "question": "Je hebt een A brevet. Mag je als laatste het vliegtuig verlaten?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een A brevet. Mag je als laatste het vliegtuig verlaten?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -956,13 +1330,21 @@
     {
       "Key": 58,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Droppen",
-      "question": "Parachutisten met brevet .. moeten in het vliegtuig begeleid worden door een aangewezen sportparachutist met minimaal een B brevet",
-      "true_answer": "geen (alleen SPB)",
-      "false_answers": "[A,B,C,D]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Parachutisten met brevet .. moeten in het vliegtuig begeleid worden door een aangewezen sportparachutist met minimaal een B brevet",
+          "true_answer": "geen (alleen SPB)",
+          "false_answers": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -973,13 +1355,18 @@
     {
       "Key": 59,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Openingssystemen",
-      "question": "Een vriend wil je een rig lenen wat werkt met een pull out systeem. Mag je dit springen met een A brevet?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een vriend wil je een rig lenen wat werkt met een pull out systeem. Mag je dit springen met een A brevet?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -990,13 +1377,20 @@
     {
       "Key": 60,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Openingssystemen",
-      "question": "Welke van de volgende openingsystemen heb je een B brevet voor nodig?",
-      "true_answer": "Pull-out",
-      "false_answers": "[static-line, ripcord, BOC]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke van de volgende openingsystemen heb je een B brevet voor nodig?",
+          "true_answer": "Pull-out",
+          "false_answers": [
+            "static-line",
+            "ripcord",
+            "BOC"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1007,13 +1401,18 @@
     {
       "Key": 61,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Freefly",
-      "question": "Is een visuele hoogtemeter voldoende voor een freefly sprong?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is een visuele hoogtemeter voldoende voor een freefly sprong?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1024,13 +1423,21 @@
     {
       "Key": 62,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Freefly",
-      "question": "Welke extra uitrusing of aanpassing is verplicht bij een freefly sprong (mits je aan de overige voorwaarden voldoet)?",
-      "true_answer": "Een audible",
-      "false_answers": "[een 2e visuele hoogtemeter, een AAD offset, een tuck-tab pilot chute, een freefly pak]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke extra uitrusing of aanpassing is verplicht bij een freefly sprong (mits je aan de overige voorwaarden voldoet)?",
+          "true_answer": "Een audible",
+          "false_answers": [
+            "een 2e visuele hoogtemeter",
+            "een AAD offset",
+            "een tuck-tab pilot chute",
+            "een freefly pak"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1043,11 +1450,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Hoofdkoepel",
-      "question": "Je hoodkoepel is 4 maanden geleden gepackt. Mag je hiermee springen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hoodkoepel is 4 maanden geleden gepackt. Mag je hiermee springen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1060,11 +1472,23 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Hoofdkoepel",
-      "question": "Wat is het uiterste aantal maanden dat er mag zitten tussen het packen van je hoofdkoepel en ermee springen?",
-      "true_answer": "6",
-      "false_answers": "[1,2,4,8,12,24,3,5]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is het uiterste aantal maanden dat er mag zitten tussen het packen van je hoofdkoepel en ermee springen?",
+          "true_answer": "6",
+          "false_answers": [
+            "1",
+            "2",
+            "4",
+            "8",
+            "12",
+            "24",
+            "3",
+            "5"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1077,11 +1501,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Bevoegdheden",
-      "question": "Een senior rigger tekent een VVL voor je set. Mag dit?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een senior rigger tekent een VVL voor je set. Mag dit?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1094,11 +1523,20 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Bevoegdheden",
-      "question": "Wie mag een VVL afgeven?",
-      "true_answer": "Een master rigger",
-      "false_answers": "[Een senior rigger, een instructeur, een rigger examinator, een sportspringer met een C brevet, een sportspringer met een D brevet]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wie mag een VVL afgeven?",
+          "true_answer": "Een master rigger",
+          "false_answers": [
+            "Een senior rigger",
+            "een instructeur",
+            "een rigger examinator",
+            "een sportspringer met een C brevet",
+            "een sportspringer met een D brevet"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1111,11 +1549,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Handhavingsmaatregelen",
-      "question": "Kan een aanwijzing een handhavingsmaatregel zijn?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Kan een aanwijzing een handhavingsmaatregel zijn?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1128,11 +1571,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Handhavingsmaatregelen",
-      "question": "Wat is geen handhavingsmaatregel die beschreven is in het BVR?",
-      "true_answer": "Een aantekening",
-      "false_answers": "[een korte onderbreking, een lange onderbreking, een aanwijzing]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is geen handhavingsmaatregel die beschreven is in het BVR?",
+          "true_answer": "Een aantekening",
+          "false_answers": [
+            "een korte onderbreking",
+            "een lange onderbreking",
+            "een aanwijzing"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1145,11 +1595,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Kompasroos",
-      "question": "Een HI geeft je schriftelijke toesteming om met een hoofdkoepel te springen die een maat kleiner is dan de kompasroos voorschrijft. Mag dit?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een HI geeft je schriftelijke toesteming om met een hoofdkoepel te springen die een maat kleiner is dan de kompasroos voorschrijft. Mag dit?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-B",
@@ -1162,11 +1617,20 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Kompasroos",
-      "question": "Wie mag (als aan alle overige eisen voldaan wordt) toesteming geven om met een hoofdkoepel te springen die een maat kleiner is dan wat de kompasroos voorschrijft?",
-      "true_answer": "Een chef-I",
-      "false_answers": "[Een I, Een HI, een examinator, een coach, een canopy-coach]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wie mag (als aan alle overige eisen voldaan wordt) toesteming geven om met een hoofdkoepel te springen die een maat kleiner is dan wat de kompasroos voorschrijft?",
+          "true_answer": "Een chef-I",
+          "false_answers": [
+            "Een I",
+            "Een HI",
+            "een examinator",
+            "een coach",
+            "een canopy-coach"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-B",
@@ -1179,11 +1643,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Je hebt een B brevet en wilt een digitaal logboek bijhouden in plaats van een papieren logboek. Mag dit?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een B brevet en wilt een digitaal logboek bijhouden in plaats van een papieren logboek. Mag dit?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1196,11 +1665,18 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Vanaf welk brevet mag je je logboek digitaal bijhouden in plaats van op papier?",
-      "true_answer": "C",
-      "false_answers": "[A,B,D]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Vanaf welk brevet mag je je logboek digitaal bijhouden in plaats van op papier?",
+          "true_answer": "C",
+          "false_answers": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1213,11 +1689,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Melding voorval",
-      "question": "Moet je met een A brevet zelf een voorval melden?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Moet je met een A brevet zelf een voorval melden?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -1230,11 +1711,23 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Melding voorval",
-      "question": "Binnen hoeveel werkdagen moet je een voorval melden?",
-      "true_answer": "5",
-      "false_answers": "[1,2,3,4,6,7,8,9]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Binnen hoeveel werkdagen moet je een voorval melden?",
+          "true_answer": "5",
+          "false_answers": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1247,11 +1740,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "METAR",
-      "question": "Is de bewolking op deze METAR FEW en op 230 voet hoogte?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is de bewolking op deze METAR FEW en op 230 voet hoogte?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/metar_ehle.webp",
         "image_full_name": "metar_ehle.webp",
@@ -1267,11 +1765,20 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "METAR",
-      "question": "Welke claim is juist?",
-      "true_answer": "Het is 20 graden celsius",
-      "false_answers": "[Er is FEW bewolking op 230ft, deze METAR is door een mens gemaakt, het zicht is 1015m, er is geen signaal, de METAR komt van schiphol]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke claim is juist?",
+          "true_answer": "Het is 20 graden celsius",
+          "false_answers": [
+            "Er is FEW bewolking op 230ft",
+            "deze METAR is door een mens gemaakt",
+            "het zicht is 1015m",
+            "er is geen signaal",
+            "de METAR komt van schiphol"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/metar_ehle.webp",
         "image_full_name": "metar_ehle.webp",
@@ -1287,11 +1794,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Hoogtemeters",
-      "question": "Maakt een digitale hoogtemeter (primair) gebruik van GPS?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Maakt een digitale hoogtemeter (primair) gebruik van GPS?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1300,11 +1812,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Wingload",
-      "question": "Heeft een springer van 100 kilo een wingload van 2 aan een hoofdkoepel van 200sqft?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Heeft een springer van 100 kilo een wingload van 2 aan een hoofdkoepel van 200sqft?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1313,11 +1830,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Hoofdkoepel",
-      "question": "Kan je een ronde bol parachute even goed sturen als een square?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Kan je een ronde bol parachute even goed sturen als een square?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1326,11 +1848,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Turbulentie",
-      "question": "Wind waait via een bos naar de dropzone. Kan dit turbulentie veroorzaken?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wind waait via een bos naar de dropzone. Kan dit turbulentie veroorzaken?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1339,11 +1866,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "METAR",
-      "question": "Komt de wind die beschreven is in deze METAR uit een hoek van 260 graden?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Komt de wind die beschreven is in deze METAR uit een hoek van 260 graden?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/metar_ehle.webp",
         "image_full_name": "metar_ehle.webp",
@@ -1359,11 +1891,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Drukgebieden",
-      "question": "Draait de lucht rond een hogedrukgebied op het zuidelijk halfrond met de klok mee?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Draait de lucht rond een hogedrukgebied op het zuidelijk halfrond met de klok mee?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1372,11 +1909,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Drukgebieden",
-      "question": "Stroomt de lucht rond een lagedrukgebied naar een hogedrukgebied?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Stroomt de lucht rond een lagedrukgebied naar een hogedrukgebied?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1385,11 +1927,19 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Openingssystemen",
-      "question": "Een pull-out systeem heeft:",
-      "true_answer": "Een rechte sluitpin",
-      "false_answers": "[een spring-loaded pilot, een pilot aan de onderkant van de container, een bungeesysteem, een flexpin]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een pull-out systeem heeft:",
+          "true_answer": "Een rechte sluitpin",
+          "false_answers": [
+            "een spring-loaded pilot",
+            "een pilot aan de onderkant van de container",
+            "een bungeesysteem",
+            "een flexpin"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1398,24 +1948,42 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Wingload",
-      "question": "Wat is de wingload van een parachutist met een exitgewicht van 80kg die aan een hoofdkoepel van 150sqft hangt?",
-      "true_answer": "1.17",
-      "false_answers": "[1.2, 1.1, 1.22, 1.15, 1.14, 1.12, 1.23]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is de wingload van een parachutist met een exitgewicht van 80kg die aan een hoofdkoepel van 150sqft hangt?",
+          "true_answer": "1.17",
+          "false_answers": [
+            "1.2",
+            "1.1",
+            "1.22",
+            "1.15",
+            "1.14",
+            "1.12",
+            "1.23"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
     {
       "Key": 86,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Bijzondere sprongen",
-      "question": "Je wilt een geplande reserveprocedure uitvoeren. Wat is verplicht?",
-      "true_answer": "Een tertaire reserve",
-      "false_answers": "[Een bijzondere briefing, een C brevet, een ILT ontheffing]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je wilt een geplande reserveprocedure uitvoeren. Wat is verplicht?",
+          "true_answer": "Een tertaire reserve",
+          "false_answers": [
+            "Een bijzondere briefing",
+            "een C brevet",
+            "een ILT ontheffing"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1428,11 +1996,19 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Drukgebieden",
-      "question": "Er hangt een bepaalt type gebied tussen Engeland en Ijsland. Wat voor gebied is dit?",
-      "true_answer": "Een lagedruk gebied",
-      "false_answers": "[Een hogedruk gebied, een low-flight area, een limited area, een light depression]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Er hangt een bepaalt type gebied tussen Engeland en Ijsland. Wat voor gebied is dit?",
+          "true_answer": "Een lagedruk gebied",
+          "false_answers": [
+            "Een hogedruk gebied",
+            "een low-flight area",
+            "een limited area",
+            "een light depression"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/pressure_2.webp",
         "image_full_name": "pressure_2.webp",
@@ -1448,11 +2024,22 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Isobaren",
-      "question": "Wat geeft de dunne blauwe lijn die midden over Engeland heen gaat aan?",
-      "true_answer": "Een isobaar",
-      "false_answers": "[een occlusiefront, een warmtefront, een koufront, een hogedrukgebied, een lagedrukgebied, een depressie, een trog]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat geeft de dunne blauwe lijn die midden over Engeland heen gaat aan?",
+          "true_answer": "Een isobaar",
+          "false_answers": [
+            "een occlusiefront",
+            "een warmtefront",
+            "een koufront",
+            "een hogedrukgebied",
+            "een lagedrukgebied",
+            "een depressie",
+            "een trog"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/pressure_2.webp",
         "image_full_name": "pressure_2.webp",
@@ -1468,11 +2055,18 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Convergentie",
-      "question": "Hoe herken je een convergentielijn?",
-      "true_answer": "Een lijn met rechte vertakkingen",
-      "false_answers": "[een lijn met bolle vertakkingen, een lijn met driehoekige vertakkingen, een lijn met ronde en driehoekige vertakkingen]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Hoe herken je een convergentielijn?",
+          "true_answer": "Een lijn met rechte vertakkingen",
+          "false_answers": [
+            "een lijn met bolle vertakkingen",
+            "een lijn met driehoekige vertakkingen",
+            "een lijn met ronde en driehoekige vertakkingen"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1481,11 +2075,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Onderhoud",
-      "question": "Je hebt na een harde landing een flinke grasvlek op je hoofkoepel. Dien je dit schoonmaken met (neutrale) zeep?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt na een harde landing een flinke grasvlek op je hoofkoepel. Dien je dit schoonmaken met (neutrale) zeep?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1494,11 +2093,20 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Onderhoud",
-      "question": "Je glijd na het landen uit in koeienpoep en dit zit zit nu in je lijnen, waarmee moet je dit schoonmaken?",
-      "true_answer": "Neutrale zeep",
-      "false_answers": "[Niet, met bleek, met water, met azijn, met remmenreiniger]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je glijd na het landen uit in koeienpoep en dit zit zit nu in je lijnen, waarmee moet je dit schoonmaken?",
+          "true_answer": "Neutrale zeep",
+          "false_answers": [
+            "Niet",
+            "met bleek",
+            "met water",
+            "met azijn",
+            "met remmenreiniger"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1507,11 +2115,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "METAR",
-      "question": "In de METAR staat dat er sprake is van PE en dat het OVC is. Is het aannemelijk dat je in deze condities kan springen?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "In de METAR staat dat er sprake is van PE en dat het OVC is. Is het aannemelijk dat je in deze condities kan springen?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1520,24 +2133,41 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Wolken",
-      "question": "Welk van de volgende wolken hangt het hoogste in de lucht?",
-      "true_answer": "Cirrus",
-      "false_answers": "[altostratus, stratus, cumulus, nimbostratus, stratocumulus, cumulus]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welk van de volgende wolken hangt het hoogste in de lucht?",
+          "true_answer": "Cirrus",
+          "false_answers": [
+            "altostratus",
+            "stratus",
+            "cumulus",
+            "nimbostratus",
+            "stratocumulus"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
     {
       "Key": 94,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Droppen",
-      "question": "Jij bent jumpmaster. Welke signalen moet minimaal overgebracht kunnen worden tussen de jumpmaster/piloot en de grondploeg?",
-      "true_answer": "Springen toegestaan stand-by en cancel",
-      "false_answers": "[links-rechts springen toegestaan stand-by en cancel, go-again standby en cancel, straight springen toegestaan en cancel, no-go go-again en links-rechts]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Jij bent jumpmaster. Welke signalen moet minimaal overgebracht kunnen worden tussen de jumpmaster/piloot en de grondploeg?",
+          "true_answer": "Springen toegestaan stand-by en cancel",
+          "false_answers": [
+            "links-rechts springen toegestaan stand-by en cancel",
+            "go-again standby en cancel",
+            "straight springen toegestaan en cancel",
+            "no-go go-again en links-rechts"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1550,11 +2180,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Hook-knifes",
-      "question": "Is een hook knife volgens het BVR verplicht vanaf je A-brevet?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Is een hook knife volgens het BVR verplicht vanaf je A-brevet?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1567,11 +2202,19 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Pilot",
-      "question": "Wat is er mis met de volgende pilot chute?",
-      "true_answer": "Hij is niet gecockt",
-      "false_answers": "[Hij is te klein om betrouwbaar te werken, hij is beschadigd, hij is vervuild, hij is defect]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is er mis met de volgende pilot chute?",
+          "true_answer": "Hij is niet gecockt",
+          "false_answers": [
+            "Hij is te klein om betrouwbaar te werken",
+            "hij is beschadigd",
+            "hij is vervuild",
+            "hij is defect"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/uncocked_pilot.webp",
         "image_full_name": "uncocked_pilot.webp",
@@ -1587,11 +2230,18 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Hoofdkoepel",
-      "question": "Wat is een kenmerk van CRW koepels?",
-      "true_answer": "CRW koepels hebben intrekbare pilot chutes",
-      "false_answers": "[CRW koepels zijn vaak relatief klein, CRW koepels zijn altijd crossbraced, CRW koepels zijn ontworpen om aggresief te vliegen]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is een kenmerk van CRW koepels?",
+          "true_answer": "CRW koepels hebben intrekbare pilot chutes",
+          "false_answers": [
+            "CRW koepels zijn vaak relatief klein",
+            "CRW koepels zijn altijd crossbraced",
+            "CRW koepels zijn ontworpen om aggresief te vliegen"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1600,11 +2250,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Kompasroos",
-      "question": "Mag je na 20 sprongen met een hoofkoepel springen uit categorie 2?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Mag je na 20 sprongen met een hoofkoepel springen uit categorie 2?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-B",
@@ -1617,11 +2272,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Exit volgorde",
-      "question": "Jij moet een exit volgorde bepalen. Plaats je de freefly formaties voor de belly formaties?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Jij moet een exit volgorde bepalen. Plaats je de freefly formaties voor de belly formaties?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1630,11 +2290,24 @@
       "level": "B",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Hoeveel jaar (na de datum van de laatst genoteerde sprong) moet je een logboek bewaren?",
-      "true_answer": "5",
-      "false_answers": "[1,2,3,4,5,6,7,8,9,10]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Hoeveel jaar (na de datum van de laatst genoteerde sprong) moet je een logboek bewaren?",
+          "true_answer": "5",
+          "false_answers": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1647,11 +2320,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Logboek",
-      "question": "Moet je je logboek minimaal 5 jaar bewaren na de datum van de laatste prong in dat logboek?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Moet je je logboek minimaal 5 jaar bewaren na de datum van de laatste prong in dat logboek?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1664,11 +2342,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Melding voorval",
-      "question": "Je hebt een A brevet en er is een voorval geweest. Je hebt geen B brevet dus de dienstdoenende HI doet een voorval melding voor jou. Mag dit?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een A brevet en er is een voorval geweest. Je hebt geen B brevet dus de dienstdoenende HI doet een voorval melding voor jou. Mag dit?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1679,13 +2362,18 @@
     {
       "Key": 103,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Kledingsvoorschriften",
-      "question": "Het is op afspringhoogte precies 0 graden celsius. Moet je oogbescherming en handschoenen dragen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Het is op afspringhoogte precies 0 graden celsius. Moet je oogbescherming en handschoenen dragen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1696,13 +2384,18 @@
     {
       "Key": 104,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Harnastest",
-      "question": "Een HI neemt een harnastest af. Mag dit?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een HI neemt een harnastest af. Mag dit?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1713,13 +2406,18 @@
     {
       "Key": 105,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Harnastest",
-      "question": "Een springer aangewezen door de instructeur neemt een harnastest af. Mag dit?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Een springer aangewezen door de instructeur neemt een harnastest af. Mag dit?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1730,13 +2428,18 @@
     {
       "Key": 106,
       "level": "A",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Droppen",
-      "question": "Mag een A brevetter zonder begeleiding het vliegtuig in?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Mag een A brevetter zonder begeleiding het vliegtuig in?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303-Bijlage-A",
@@ -1747,13 +2450,21 @@
     {
       "Key": 107,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Kledingsvoorschriften",
-      "question": "Je hebt een B brevet. Wie mag bepalen of je schoeisel en hoofdbescherming geschikt is?",
-      "true_answer": "De instructeur",
-      "false_answers": "[jijzelf, de HI, de chef-I, niemand: dit staat expliciet in het BVR]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een B brevet. Wie mag bepalen of je schoeisel en hoofdbescherming geschikt is?",
+          "true_answer": "De instructeur",
+          "false_answers": [
+            "jijzelf",
+            "de HI",
+            "de chef-I",
+            "niemand: dit staat expliciet in het BVR"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1764,13 +2475,21 @@
     {
       "Key": 108,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Openingssystemen",
-      "question": "Welk openingsysteem mag je met een B-brevet niet gebruiken?:",
-      "true_answer": "Geen",
-      "false_answers": "[pull-out, BOC, ripcord, static-line]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welk openingsysteem mag je met een B-brevet niet gebruiken?:",
+          "true_answer": "Geen",
+          "false_answers": [
+            "pull-out",
+            "BOC",
+            "ripcord",
+            "static-line"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1781,13 +2500,20 @@
     {
       "Key": 109,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Bijzondere sprongen",
-      "question": "Welke van de volgende elementen is NIET verplicht bij een nachtsprong?",
-      "true_answer": "een of meerdere reflectoren per springer",
-      "false_answers": "[een verlichte hoogtemeter, een of meerdere indicatielampen per springer, een voldoende verlicht langingsterrein]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke van de volgende elementen is NIET verplicht bij een nachtsprong?",
+          "true_answer": "een of meerdere reflectoren per springer",
+          "false_answers": [
+            "een verlichte hoogtemeter",
+            "een of meerdere indicatielampen per springer",
+            "een voldoende verlicht langingsterrein"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1798,13 +2524,21 @@
     {
       "Key": 110,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Bijzondere sprongen",
-      "question": "Je wilt een skysurf sprong maken. Welk brevet is hiervoor nodig?",
-      "true_answer": "C",
-      "false_answers": "[A,B,D, geen (SPB)]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je wilt een skysurf sprong maken. Welk brevet is hiervoor nodig?",
+          "true_answer": "C",
+          "false_answers": [
+            "A",
+            "B",
+            "D",
+            "geen (SPB)"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1815,13 +2549,22 @@
     {
       "Key": 111,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Bijzondere sprongen",
-      "question": "Vanaf welke afspringhoogte is een zuurstofvoorziening in het vliegtuig (in combinatie met een aanvullende briefing) verplicht?",
-      "true_answer": "15.000ft",
-      "false_answers": "[13.00ft, 18.000ft, 20.000ft, 16.000ft, 25.000ft]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Vanaf welke afspringhoogte is een zuurstofvoorziening in het vliegtuig (in combinatie met een aanvullende briefing) verplicht?",
+          "true_answer": "15.000ft",
+          "false_answers": [
+            "13.000ft",
+            "18.000ft",
+            "20.000ft",
+            "16.000ft",
+            "25.000ft"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1832,13 +2575,21 @@
     {
       "Key": 112,
       "level": "B",
-      "topic": "Regelementen",
+      "topic": "Reglementen",
       "subtopic": "Bijzondere sprongen",
-      "question": "Wat is de minimale afspringhoogte voor een ballonsprong?",
-      "true_answer": "3000ft",
-      "false_answers": "[3500ft, 3400ft, 2500ft, 4000ft]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is de minimale afspringhoogte voor een ballonsprong?",
+          "true_answer": "3000ft",
+          "false_answers": [
+            "3500ft",
+            "3400ft",
+            "2500ft",
+            "4000ft"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -1851,11 +2602,20 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Isobaren",
-      "question": "Wat is de waarde van het isobaar wat over Engeland ligt?",
-      "true_answer": "1000hpa",
-      "false_answers": "[1000kpa, 1005hpa, 1005kpa, 1010hpa, 1010kpa]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat is de waarde van het isobaar wat over Engeland ligt?",
+          "true_answer": "1000hpa",
+          "false_answers": [
+            "1000kpa",
+            "1005hpa",
+            "1005kpa",
+            "1010hpa",
+            "1010kpa"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/pressure_areas.webp",
         "image_full_name": "pressure_areas.webp",
@@ -1871,11 +2631,18 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Convergentie",
-      "question": "Welke van de volgende stellingen over convergentielijnen is waar?",
-      "true_answer": "Bij een convergentielijn is er vaak veel regen",
-      "false_answers": "[een convergentielijn heeft effect op een breed gebied, convergentielijnen bewegen snel, convergentielijnen onstaan vooral op plekken waar wind uit een richting komt]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke van de volgende stellingen over convergentielijnen is waar?",
+          "true_answer": "Bij een convergentielijn is er vaak veel regen",
+          "false_answers": [
+            "een convergentielijn heeft effect op een breed gebied",
+            "convergentielijnen bewegen snel",
+            "convergentielijnen onstaan vooral op plekken waar wind uit een richting komt"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1884,11 +2651,19 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "Fronten",
-      "question": "Welke van de volgende stellingen over warmtefronten klopt NIET?",
-      "true_answer": "Een warmtefront beweegt vaak snel",
-      "false_answers": "[voor een warmtefront zie je vaak cirrus en altostratus bewolking, het regent vaak iets voor het front, een warmtefront brengt vaak mist bij de frontpassage, een warmtefront beweegt vaak langzaam]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Welke van de volgende stellingen over warmtefronten klopt NIET?",
+          "true_answer": "Een warmtefront beweegt vaak snel",
+          "false_answers": [
+            "voor een warmtefront zie je vaak cirrus en altostratus bewolking",
+            "het regent vaak iets voor het front",
+            "een warmtefront brengt vaak mist bij de frontpassage",
+            "een warmtefront beweegt vaak langzaam"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1896,12 +2671,17 @@
       "Key": 116,
       "level": "A",
       "topic": "Meteo",
-      "subtopic": "Temparatuur",
-      "question": "Je springt op een hele warme dag. Verhoogt dit je kans op hardere landingen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
+      "subtopic": "Temperatuur",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je springt op een hele warme dag. Verhoogt dit je kans op hardere landingen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1910,11 +2690,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Turbulentie",
-      "question": "Heeft de Kp index invloed op turbulentie?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Heeft de Kp index invloed op turbulentie?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1923,11 +2708,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Turbulentie",
-      "question": "Je hebt de wind in de rug en vliegt richting een groep gebouwen af. Is het aannemelijk dat je op dit punt turbulentie ervaart?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt de wind in de rug en vliegt richting een groep gebouwen af. Is het aannemelijk dat je op dit punt turbulentie ervaart?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1936,11 +2726,18 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Gear check",
-      "question": "Wat klopt hier niet?",
-      "true_answer": "De RSL routing",
-      "false_answers": "[Het aansluitpunt van de RSL, de volgorde van het 3 ringen systeem, de algehele staat van de risers]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat klopt hier niet?",
+          "true_answer": "De RSL routing",
+          "false_answers": [
+            "Het aansluitpunt van de RSL",
+            "de volgorde van het 3 ringen systeem",
+            "de algehele staat van de risers"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/incorrect_rsl_routing.webp",
         "image_full_name": "incorrect_rsl_routing.webp",
@@ -1956,11 +2753,18 @@
       "level": "B",
       "topic": "Materiaal",
       "subtopic": "Gear check",
-      "question": "Wat klopt hier niet?",
-      "true_answer": "Het 3 ringen systeem",
-      "false_answers": "[Het aansluitpunt van de RSL, de algehele staat van de risers, de routing van de RSL]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat klopt hier niet?",
+          "true_answer": "Het 3 ringen systeem",
+          "false_answers": [
+            "Het aansluitpunt van de RSL",
+            "de algehele staat van de risers",
+            "de routing van de RSL"
+          ]
+        }
+      },
       "image": {
         "image_key": "/question_images/incorrect_3_ring.jpg",
         "image_full_name": "incorrect_3_ring.jpg",
@@ -1976,11 +2780,16 @@
       "level": "A",
       "topic": "Materiaal",
       "subtopic": "Pilot",
-      "question": "Heeft elke collapsible pilot chute dezelfde indicator-kleur?",
-      "true_answer": "Nee",
-      "false_answers": "Ja",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Heeft elke collapsible pilot chute dezelfde indicator-kleur?",
+          "true_answer": "Nee",
+          "false_answers": [
+            "Ja"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -1989,11 +2798,16 @@
       "level": "A",
       "topic": "Algemeen",
       "subtopic": "Gezondheid",
-      "question": "Je hebt een A brevet, is keuring door een arts verplicht als je een KNVvL medische verklaring wilt krijgen?",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Je hebt een A brevet, is keuring door een arts verplicht als je een KNVvL medische verklaring wilt krijgen?",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": {
         "source": "BVR20260303",
@@ -2006,11 +2820,16 @@
       "level": "A",
       "topic": "Meteo",
       "subtopic": "Fronten",
-      "question": "Klopt de volgende stelling?: Een koufront komt meestal gepaard met goed (spring)weer, na de frontpassage.",
-      "true_answer": "Ja",
-      "false_answers": "Nee",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Klopt de volgende stelling?: Een koufront komt meestal gepaard met goed (spring)weer, na de frontpassage.",
+          "true_answer": "Ja",
+          "false_answers": [
+            "Nee"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     },
@@ -2019,11 +2838,18 @@
       "level": "B",
       "topic": "Meteo",
       "subtopic": "METAR",
-      "question": "Wat betekent de afkorting GR op een METAR?",
-      "true_answer": "Hagel",
-      "false_answers": "[Regen, Ijscristallen, General (not-specific)]",
       "is_active": 1,
-      "language": "NL",
+      "translations": {
+        "NL": {
+          "question": "Wat betekent de afkorting GR op een METAR?",
+          "true_answer": "Hagel",
+          "false_answers": [
+            "Regen",
+            "Ijscristallen",
+            "General (not-specific)"
+          ]
+        }
+      },
       "image": null,
       "source_material": null
     }

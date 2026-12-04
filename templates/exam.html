@@ -34,7 +34,7 @@
             {% for group in question_groups %}
                 <div class="topic-group">
                     <div class="topic-group-header">
-                        <h3>{{ group.topic }}</h3>
+                        <h3>{{ t(group.topic) }}</h3>
                     </div>
 
                     {% for question in group.questions %}

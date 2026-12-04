@@ -66,7 +66,7 @@
                             {% for topic in available_topics %}
                                 <label class="topic-check">
                                     <input type="checkbox" name="selected_topics" value="{{ topic }}" {% if topic in selected_topics %}checked{% endif %}>
-                                    <span>{{ topic }}</span>
+                                    <span>{{ t(topic) }}</span>
                                 </label>
                             {% endfor %}
                         </div>
