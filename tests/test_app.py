@@ -46,17 +46,29 @@ def csrf_data(client, **data):
 
 
 def make_question_repository(*rows):
-    """Build an in-memory question repository; ids are assigned 1, 2, 3, ..."""
+    """Build an in-memory question repository; ids are assigned 1, 2, 3, ...
+
+    A row gives Dutch text as ``question``/``true_answer``/``false_answers`` and
+    may add ``EN`` with the English versions of those fields.
+    """
     defaults = {
-        "level": "A", "language": "NL", "topic": "Materiaal", "subtopic": "Harnas",
-        "is_active": 1, "true_answer": "Ja", "false_answers": "[]",
+        "level": "A", "topic": "Materiaal", "subtopic": "Harnas", "is_active": 1,
         "image_key": None, "image_local_source": None,
         "image_original_source": None, "source": None,
     }
-    return QuestionRepository(
-        {**defaults, **row, "id": index, "Key": index}
-        for index, row in enumerate(rows, 1)
-    )
+    text_defaults = {"question": "Vraag", "true_answer": "Ja", "false_answers": ["Nee"]}
+    questions = []
+    for index, row in enumerate(rows, 1):
+        row = dict(row)
+        translations = {"NL": {**text_defaults, **{
+            field: row.pop(field) for field in text_defaults if field in row
+        }}}
+        if "EN" in row:
+            translations["EN"] = row.pop("EN")
+        questions.append({
+            **defaults, **row, "id": index, "Key": index, "translations": translations,
+        })
+    return QuestionRepository(questions)
 
 
 class ErrorPageTests(unittest.TestCase):
@@ -550,21 +562,28 @@ class PracticeFlowTests(unittest.TestCase):
         self.assertIn("Server and website access logs", english_html)
         self.assertIn("Server access logs are retained for a maximum of <strong>30 days</strong>", english_html)
 
-    def test_questions_are_filtered_by_language(self):
+    def test_questions_use_the_requested_language_with_dutch_fallback(self):
         repository = make_question_repository(
-            {"language": "NL", "topic": "Materiaal", "subtopic": "Harnas", "question": "Nederlands"},
-            {"language": "EN", "topic": "Equipment", "subtopic": "Harness", "question": "English", "true_answer": "Yes"},
+            {"question": "Nederlands", "EN": {"question": "English", "true_answer": "Yes", "false_answers": ["No"]}},
+            {"question": "Alleen Nederlands", "topic": "Meteo"},
         )
         with patch.object(app_module, "QUESTIONS", repository):
-            questions = app_module.fetch_questions("A", 1, language="EN")
+            english = {row["id"]: row for row in app_module.fetch_questions("A", 2, language="EN")}
+            dutch = {row["id"]: row for row in app_module.fetch_questions("A", 2, language="NL")}
 
-        self.assertEqual(len(questions), 1)
-        self.assertEqual(questions[0]["question"], "English")
+        self.assertEqual(english[1]["question"], "English")
+        self.assertEqual(english[1]["language"], "EN")
+        self.assertEqual(english[2]["question"], "Alleen Nederlands")
+        self.assertEqual(english[2]["language"], "NL")
+        self.assertEqual(dutch[1]["question"], "Nederlands")
 
-    def test_language_change_clears_old_free_practice_topic_filter(self):
+    def test_language_change_keeps_topic_filter_and_shows_translation(self):
         repository = make_question_repository(
-            {"language": "NL", "topic": "Materiaal", "subtopic": "Harnas", "question": "Nederlandse vraag", "false_answers": "['Nee']"},
-            {"language": "EN", "topic": "Equipment", "subtopic": "Harness", "question": "English question", "true_answer": "Yes", "false_answers": "['No']"},
+            {
+                "question": "Nederlandse vraag",
+                "EN": {"question": "English question", "true_answer": "Yes", "false_answers": ["No"]},
+            },
+            {"topic": "Meteo", "question": "Andere vraag"},
         )
 
         client = app.test_client()
@@ -591,11 +610,13 @@ class PracticeFlowTests(unittest.TestCase):
 
             exam_response = client.get("/exam")
             self.assertEqual(exam_response.status_code, 200)
-            self.assertIn("English question", exam_response.get_data(as_text=True))
+            exam_html = exam_response.get_data(as_text=True)
+            self.assertIn("English question", exam_html)
+            self.assertIn("Equipment", exam_html)
 
             with client.session_transaction() as session:
                 question_ids = session["exam_question_ids"]
-                self.assertNotIn("selected_topics", session)
+                self.assertEqual(session["selected_topics"], ["Materiaal"])
 
             result_response = client.post(
                 "/exam",
@@ -696,8 +717,11 @@ class PracticeFlowTests(unittest.TestCase):
             "image_original_source": "https://source.example/image",
         }
         repository = make_question_repository(
-            {"language": "NL", "question": "Nederlandse vraag", **image},
-            {"language": "EN", "topic": "Equipment", "subtopic": "Harness", "question": "English question", "true_answer": "Yes", **image},
+            {
+                "question": "Nederlandse vraag",
+                "EN": {"question": "English question", "true_answer": "Yes", "false_answers": ["No"]},
+                **image,
+            },
         )
 
         for language, expected_attribution, expected_question in (

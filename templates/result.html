@@ -27,7 +27,7 @@
             {% for topic, stats in topic_scores.items() %}
                 <div class="topic-row">
                     <div class="topic-label-row">
-                        <span>{{ topic }}</span>
+                        <span>{{ t(topic) }}</span>
                         <span>{{ stats.correct }} / {{ stats.total }}</span>
                     </div>
                     <div class="progress-bar">

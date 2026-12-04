@@ -188,6 +188,35 @@ sources not yet used by a question. Update every occurrence of shared metadata
 consistently. To change questions, edit the JSON and redeploy (or restart the
 local app).
 
+`Key`, `level`, `topic`, `subtopic`, `is_active`, the image and the source are
+shared by all languages. `topic` and `subtopic` are Dutch keys used for
+selection; topic names are translated for display through `translations.py`.
+The text a visitor sees is under `translations`, one block per language:
+
+```json
+"translations": {
+  "NL": {
+    "question": "Wat is de eerste 25 sprongen verplicht als je net begint met wingsuiten?",
+    "true_answer": "Een RSL",
+    "false_answers": ["een koepel van >170sqft", "een camera", "2 visuele hoogtemeters"]
+  },
+  "EN": {
+    "question": "What is mandatory for your first 25 jumps when you start wingsuiting?",
+    "true_answer": "An RSL",
+    "false_answers": ["a canopy larger than 170 sq ft", "a camera", "2 visual altimeters"]
+  }
+}
+```
+
+`NL` is required and `EN` is optional; a question without `EN` is shown in
+Dutch on the English site. `false_answers` is a JSON list without duplicates
+and without the true answer; for B questions three are picked at random per
+exam. Level A answers are `Ja`/`Nee` (or `Yes`/`No`), shown in the visitor's
+language. A translation must keep the same A answer and the same number of
+`false_answers` as the Dutch text. The skipped test
+`test_english_translations_are_complete` reports how many questions still lack
+`EN`.
+
 The persistent `app-data` volume contains `/data/data.db`, which holds runtime
 data shared by all workers and replicas: METAR and TAF caches, KNMI quota
 tracking, access-gate and contact-form rate limits, system status, and the METAR
