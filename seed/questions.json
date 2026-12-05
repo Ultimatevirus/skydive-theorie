@@ -1161,7 +1161,7 @@
           ]
         },
         "EN": {
-          "question": "Are the two yellow cables attached to the cutaway pad the same length?",
+          "question": "Are the two yellow cables attached to the cutaway handle the same length?",
           "true_answer": "No",
           "false_answers": [
             "Yes"
@@ -1228,7 +1228,7 @@
         },
         "EN": {
           "question": "Which of the following statements is NOT correct?",
-          "true_answer": "The 2 yellow cables attached to the cutaway pad are the same length",
+          "true_answer": "The 2 yellow cables attached to the cutaway handle are the same length",
           "false_answers": [
             "A pilot chute with a kill line must be cocked before packing",
             "Not every container has the same closing sequence",
@@ -1504,7 +1504,7 @@
       "translations": {
         "NL": {
           "question": "Welk kledingsvoorschrift is volgens het BVR het belangrijkste voor een springer met een B brevet?",
-          "true_answer": "Het dragen van een bril en handschoenen als het  vriest op afspringhoogte",
+          "true_answer": "Het dragen van een bril en handschoenen als het vriest op afspringhoogte",
           "false_answers": [
             "het dragen van een eendelig pak",
             "een harde helm",
@@ -2967,7 +2967,7 @@
       "translations": {
         "NL": {
           "question": "Jij bent jumpmaster. Welke signalen moet minimaal overgebracht kunnen worden tussen de jumpmaster/piloot en de grondploeg?",
-          "true_answer": "Springen toegestaan stand-by en cancel",
+          "true_answer": "Springen toegestaan, stand-by en cancel",
           "false_answers": [
             "links-rechts springen toegestaan stand-by en cancel",
             "go-again standby en cancel",
