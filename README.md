@@ -208,14 +208,13 @@ The text a visitor sees is under `translations`, one block per language:
 }
 ```
 
-`NL` is required and `EN` is optional; a question without `EN` is shown in
-Dutch on the English site. `false_answers` is a JSON list without duplicates
-and without the true answer; for B questions three are picked at random per
-exam. Level A answers are `Ja`/`Nee` (or `Yes`/`No`), shown in the visitor's
-language. A translation must keep the same A answer and the same number of
-`false_answers` as the Dutch text. The skipped test
-`test_english_translations_are_complete` reports how many questions still lack
-`EN`.
+`NL` and `EN` are both expected: the loader requires `NL`, and the test
+`test_english_translations_are_complete` fails when a question has no `EN`
+(the app would show such a question in Dutch on the English site).
+`false_answers` is a JSON list without duplicates and without the true answer;
+for B questions three are picked at random per exam. Level A answers are
+`Ja`/`Nee` in `NL` and `Yes`/`No` in `EN`. A translation must keep the same A
+answer and the same number of `false_answers` as the Dutch text.
 
 The persistent `app-data` volume contains `/data/data.db`, which holds runtime
 data shared by all workers and replicas: METAR and TAF caches, KNMI quota

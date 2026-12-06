@@ -65,8 +65,7 @@ class QuestionSeedTests(unittest.TestCase):
             question["Key"] for question in self.seed["questions"]
             if "EN" not in question["translations"]
         ]
-        if missing:
-            self.skipTest(f"{len(missing)} of {len(self.seed['questions'])} questions have no EN translation yet")
+        self.assertEqual(missing, [], "Questions without an EN translation")
 
     def _b_question(self):
         return next(q for q in self.seed["questions"] if q["level"] == "B")

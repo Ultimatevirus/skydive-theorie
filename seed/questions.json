@@ -13,6 +13,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "With an A license, are you allowed to wear a soft helmet?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -37,6 +44,15 @@
             "een camera",
             "2 visuele hoogtemeters"
           ]
+        },
+        "EN": {
+          "question": "What is mandatory for your first 25 jumps when you start wingsuiting?",
+          "true_answer": "An RSL",
+          "false_answers": [
+            "A canopy larger than 170 sq ft",
+            "A camera",
+            "2 visual altimeters"
+          ]
         }
       },
       "image": null,
@@ -58,6 +74,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Does someone with an A license have to do a harness test every 3 months to be allowed to jump?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -84,6 +107,16 @@
             "120sqft",
             "170sqft"
           ]
+        },
+        "EN": {
+          "question": "A skydiver with an exit weight of 80 kg wants to buy a new canopy and has 120 jumps. What is the minimum canopy size?",
+          "true_answer": "150 sq ft",
+          "false_answers": [
+            "135 sq ft",
+            "190 sq ft",
+            "120 sq ft",
+            "170 sq ft"
+          ]
         }
       },
       "image": null,
@@ -108,6 +141,15 @@
             "50 sprongen in de desbetreffende discipline",
             "200 vrijeval sprongen"
           ]
+        },
+        "EN": {
+          "question": "A skydiver wants to jump with a camera for the first time. According to the BVR, what is NOT mandatory?",
+          "true_answer": "An RSL",
+          "false_answers": [
+            "Permission from the instructor",
+            "50 jumps in the relevant discipline",
+            "200 freefall jumps"
+          ]
         }
       },
       "image": null,
@@ -125,6 +167,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "Is the following statement correct?: A warm front is usually accompanied by good (jumping) weather (after the front has passed).",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -149,6 +198,18 @@
             "5 dagen",
             "48 uur"
           ]
+        },
+        "EN": {
+          "question": "An instructor imposes a short suspension as an enforcement measure. What is the maximum allowed duration?",
+          "true_answer": "2 weeks",
+          "false_answers": [
+            "24 hours",
+            "3 weeks",
+            "6 weeks",
+            "1 week",
+            "5 days",
+            "48 hours"
+          ]
         }
       },
       "image": null,
@@ -170,6 +231,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "After an extensive briefing, an assistant instructor gives you permission to jump a canopy one size smaller than the canopy size chart (kompasroos) prescribes. Is this allowed?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -197,6 +265,17 @@
             "een hogedrukgebied",
             "een lagedrukgebied"
           ]
+        },
+        "EN": {
+          "question": "What do the purple lines in this image indicate?",
+          "true_answer": "An occluded front",
+          "false_answers": [
+            "A warm front",
+            "A trough",
+            "A cold front",
+            "A high-pressure area",
+            "A low-pressure area"
+          ]
         }
       },
       "image": {
@@ -221,6 +300,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Was the following METAR issued for Schiphol?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -247,6 +333,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Does a container with a BOC opening system use a ripcord?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -269,6 +362,17 @@
             "static-line",
             "rsl"
           ]
+        },
+        "EN": {
+          "question": "Which part is NOT a standard part of a static line rig?",
+          "true_answer": "Ripcord",
+          "false_answers": [
+            "Bag",
+            "Flex pin",
+            "AAD",
+            "Static line",
+            "RSL"
+          ]
         }
       },
       "image": null,
@@ -283,6 +387,16 @@
       "translations": {
         "NL": {
           "question": "Waar waait het het hardst?",
+          "true_answer": "K13-A",
+          "false_answers": [
+            "Amsterdam/Schiphol",
+            "Vlieland",
+            "Lelystad",
+            "Leeuwarden"
+          ]
+        },
+        "EN": {
+          "question": "Where is the wind strongest?",
           "true_answer": "K13-A",
           "false_answers": [
             "Amsterdam/Schiphol",
@@ -315,6 +429,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "You have just got your A license. Are you allowed (with the instructor's permission) to take part in a balloon jump?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -340,6 +461,16 @@
             "een FF-1 licentie",
             "<12 knopen wind"
           ]
+        },
+        "EN": {
+          "question": "You want to make an observation jump. Which of the following is MANDATORY?",
+          "true_answer": "100 formation jumps",
+          "false_answers": [
+            "A good camera",
+            "A higher opening altitude",
+            "An FF-1 license",
+            "Wind below 12 knots"
+          ]
         }
       },
       "image": null,
@@ -363,6 +494,15 @@
             "Met potlood worden ingevuld zodat fouten gecorrigeerd kunnen worden",
             "Digitaal worden bijgehouden",
             "Door een instructeur worden ingevuld"
+          ]
+        },
+        "EN": {
+          "question": "According to article 302, a logbook must:",
+          "true_answer": "Be filled in truthfully in pen",
+          "false_answers": [
+            "Be filled in in pencil so that mistakes can be corrected",
+            "Be kept digitally",
+            "Be filled in by an instructor"
           ]
         }
       },
@@ -388,6 +528,15 @@
             "Soort sprong",
             "Volgnummer"
           ]
+        },
+        "EN": {
+          "question": "Which of the following details is NOT mandatory according to article 302?",
+          "true_answer": "Main canopy used",
+          "false_answers": [
+            "Freefall time (if applicable)",
+            "Type of jump",
+            "Sequence number"
+          ]
         }
       },
       "image": null,
@@ -410,6 +559,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "A skydiver has made 3 jumps in total. According to the BVR, are they allowed to jump when the ground wind is 6 m/s?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -427,10 +583,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Een springer heeft in totaal 75 sprongen gemaakt. Mag hij volgend het BVR springen als de grondwind 10 m/s bedraagt?",
+          "question": "Een springer heeft in totaal 75 sprongen gemaakt. Mag hij volgens het BVR springen als de grondwind 10 m/s bedraagt?",
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "A skydiver has made 75 jumps in total. According to the BVR, are they allowed to jump when the ground wind is 10 m/s?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -450,6 +613,15 @@
       "translations": {
         "NL": {
           "question": "Vanaf hoeveel vrijevalsprongen mag een sportparachutist volgens het BVR een camera gebruiken, mits aan alle overige voorwaarden wordt voldaan?",
+          "true_answer": "200",
+          "false_answers": [
+            "150",
+            "175",
+            "250"
+          ]
+        },
+        "EN": {
+          "question": "According to the BVR, from how many freefall jumps may a skydiver use a camera, provided all other conditions are met?",
           "true_answer": "200",
           "false_answers": [
             "150",
@@ -478,6 +650,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "A skydiver has 205 freefall jumps, a B license, 60 jumps in the discipline, an audible altimeter and written permission from the instructor. Are they allowed to use a camera?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -499,6 +678,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "A skydiver has 205 freefall jumps, a B license, 25 jumps in the discipline, an audible altimeter and written permission from the responsible instructor. Are they allowed to use a camera?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -524,6 +710,15 @@
             "C-brevet",
             "Alleen toestemming van de instructeur"
           ]
+        },
+        "EN": {
+          "question": "What is required for your first wingsuit jump?",
+          "true_answer": "A B license and at least 200 freefall jumps",
+          "false_answers": [
+            "Only 200 jumps",
+            "A C license",
+            "Only permission from the instructor"
+          ]
         }
       },
       "image": null,
@@ -542,6 +737,15 @@
       "translations": {
         "NL": {
           "question": "Gedurende de eerste 25 wingsuitsprongen bedraagt de maximale wingload:",
+          "true_answer": "1.3",
+          "false_answers": [
+            "1.2",
+            "1.4",
+            "1.5"
+          ]
+        },
+        "EN": {
+          "question": "During the first 25 wingsuit jumps, the maximum wing loading is:",
           "true_answer": "1.3",
           "false_answers": [
             "1.2",
@@ -572,6 +776,15 @@
             "Een reserve ≤120 ft²",
             "Een C-brevet"
           ]
+        },
+        "EN": {
+          "question": "During the first 50 wingsuit jumps, the skydiver must have:",
+          "true_answer": "A correctly connected RSL",
+          "false_answers": [
+            "A camera",
+            "A reserve of 120 sq ft or smaller",
+            "A C license"
+          ]
         }
       },
       "image": null,
@@ -596,6 +809,15 @@
             "Cypres",
             "M2"
           ]
+        },
+        "EN": {
+          "question": "According to the BVR, which AAD is NOT allowed for wingsuit jumps?",
+          "true_answer": "Mechanical AAD",
+          "false_answers": [
+            "Vigil",
+            "Cypres",
+            "M2"
+          ]
         }
       },
       "image": null,
@@ -614,6 +836,15 @@
       "translations": {
         "NL": {
           "question": "Welke openingssysteem is verplicht voor wingsuit sprongen?",
+          "true_answer": "Throw-out (BOC)",
+          "false_answers": [
+            "Ripcord",
+            "Spring-loaded pilot chute",
+            "Pull-out"
+          ]
+        },
+        "EN": {
+          "question": "Which opening system is mandatory for wingsuit jumps?",
           "true_answer": "Throw-out (BOC)",
           "false_answers": [
             "Ripcord",
@@ -644,6 +875,15 @@
             "B-brevet en 200 sprongen",
             "Toestemming van de instructeur en een RSL"
           ]
+        },
+        "EN": {
+          "question": "A skydiver wants to make an observation jump. Which combination is correct?",
+          "true_answer": "At least 100 formation jumps and permission from the responsible instructor",
+          "false_answers": [
+            "A C license and 200 jumps",
+            "A B license and 200 jumps",
+            "Permission from the instructor and an RSL"
+          ]
         }
       },
       "image": null,
@@ -661,10 +901,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Is voor een nachtsprong is een verlichte hoogtemeter én één of meer indicatielampen verplicht?",
+          "question": "Is voor een nachtsprong een verlichte hoogtemeter én één of meer indicatielampen verplicht?",
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "For a night jump, are an illuminated altimeter and one or more indicator lights mandatory?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -688,6 +935,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "For a planned water jump, must (among other things) all participants be able to swim and have a working flotation device?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -706,6 +960,14 @@
       "translations": {
         "NL": {
           "question": "Een springer heeft een exitgewicht van 90 kg en springt een 190 ft² hoofdparachute. Wat is de wingload?",
+          "true_answer": "1.04",
+          "false_answers": [
+            "0.94",
+            "1.25"
+          ]
+        },
+        "EN": {
+          "question": "A skydiver has an exit weight of 90 kg and jumps a 190 sq ft main canopy. What is the wing loading?",
           "true_answer": "1.04",
           "false_answers": [
             "0.94",
@@ -733,6 +995,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "According to the wing loading table in the BVR: a skydiver has 90 jumps and the calculated wing loading is 1.04. Are they allowed to jump with this?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -755,6 +1024,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "A skydiver has 199 freefall jumps, a B license, 100 jumps in the discipline, an audible altimeter and written permission from the responsible instructor. According to the BVR, are they allowed to wear a camera?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -776,6 +1052,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Is this cloud a CB?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -807,6 +1090,18 @@
             "altocumulus",
             "cirrocumulus"
           ]
+        },
+        "EN": {
+          "question": "What kind of cloud is this?",
+          "true_answer": "CB",
+          "false_answers": [
+            "Cumulus",
+            "Stratus",
+            "Altostratus",
+            "Cirrus",
+            "Altocumulus",
+            "Cirrocumulus"
+          ]
         }
       },
       "image": {
@@ -831,6 +1126,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Does the air rotate counterclockwise around the low-pressure area?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -857,6 +1159,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Are the two yellow cables attached to the cutaway handle the same length?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -877,6 +1186,16 @@
             "constant",
             "links",
             "met de klok mee"
+          ]
+        },
+        "EN": {
+          "question": "In which direction does the air rotate around the low-pressure area?",
+          "true_answer": "Counterclockwise",
+          "false_answers": [
+            "To the right",
+            "Constant",
+            "To the left",
+            "Clockwise"
           ]
         }
       },
@@ -906,6 +1225,16 @@
             "de hoofdkoepel heeft geen luchtwaardigheidsverklaring nodig",
             "een reservekoepel moet elke 6 maanden gepackt worden door een rigger"
           ]
+        },
+        "EN": {
+          "question": "Which of the following statements is NOT correct?",
+          "true_answer": "The 2 yellow cables attached to the cutaway handle are the same length",
+          "false_answers": [
+            "A pilot chute with a kill line must be cocked before packing",
+            "Not every container has the same closing sequence",
+            "The main canopy does not need an airworthiness certificate",
+            "A reserve canopy must be packed by a rigger every 6 months"
+          ]
         }
       },
       "image": null,
@@ -926,6 +1255,15 @@
             "een langzame overgang gevolgd door goed weer",
             "een snelle overgang gevolgd door slecht weer"
           ]
+        },
+        "EN": {
+          "question": "What are the effects of a cold front?",
+          "true_answer": "A fast transition (often with rain and clouds) followed by good jumping weather",
+          "false_answers": [
+            "A slow transition followed by bad weather",
+            "A slow transition followed by good weather",
+            "A fast transition followed by bad weather"
+          ]
         }
       },
       "image": null,
@@ -943,6 +1281,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "You are at a party where you drink one beer. Are you allowed to jump again after 8 hours?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -972,6 +1317,19 @@
             "6 uur",
             "1 uur"
           ]
+        },
+        "EN": {
+          "question": "You were drinking the evening before a jump day. How long must you wait at least (since your last drink) before you are allowed to jump again?",
+          "true_answer": "10 hours",
+          "false_answers": [
+            "24 hours",
+            "8 hours",
+            "12 hours",
+            "48 hours",
+            "4 hours",
+            "6 hours",
+            "1 hour"
+          ]
         }
       },
       "image": null,
@@ -993,6 +1351,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Is a cirrocumulus cloud higher than an altocumulus cloud?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -1017,6 +1382,19 @@
             "mist",
             "cb",
             "cirrostratus"
+          ]
+        },
+        "EN": {
+          "question": "What kind of clouds are these?",
+          "true_answer": "Altocumulus",
+          "false_answers": [
+            "Cumulus",
+            "Stratus",
+            "Altostratus",
+            "Cirrus",
+            "Fog",
+            "CB",
+            "Cirrostratus"
           ]
         }
       },
@@ -1043,6 +1421,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "Do you have to adjust your AAD and altimeter if the drop zone is at a different elevation than the airfield you take off from?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -1056,7 +1441,7 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Je wilt landen op een dropzone die 100ft hoger ligt dan het vliegveld waar je opsteigt. Welke offset stel je in op je AAD en digitale hoogtemeter?",
+          "question": "Je wilt landen op een dropzone die 100ft hoger ligt dan het vliegveld waar je opstijgt. Welke offset stel je in op je AAD en digitale hoogtemeter?",
           "true_answer": "+100ft op de AAD en -100ft op de hoogtemeter",
           "false_answers": [
             "+100ft op de aad",
@@ -1064,6 +1449,17 @@
             "+100ft op beide",
             "0 op beide",
             "+100ft op de hoogtemeter"
+          ]
+        },
+        "EN": {
+          "question": "You want to land on a drop zone that is 100 ft higher than the airfield you take off from. Which offset do you set on your AAD and digital altimeter?",
+          "true_answer": "+100 ft on the AAD and -100 ft on the altimeter",
+          "false_answers": [
+            "+100 ft on the AAD",
+            "-100 ft on both",
+            "+100 ft on both",
+            "0 on both",
+            "+100 ft on the altimeter"
           ]
         }
       },
@@ -1078,10 +1474,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Een springer heeft een A brevet en wil (met toesteming van een I) springen in een 2 delig pak. Mag dit?",
+          "question": "Een springer heeft een A brevet en wil (met toestemming van een I) springen in een 2 delig pak. Mag dit?",
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "A skydiver with an A license wants to jump (with permission from an instructor) in a two-piece suit. Is this allowed?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -1101,11 +1504,20 @@
       "translations": {
         "NL": {
           "question": "Welk kledingsvoorschrift is volgens het BVR het belangrijkste voor een springer met een B brevet?",
-          "true_answer": "Het dragen van een bril en handschoenen als het  vriest op afspringhoogte",
+          "true_answer": "Het dragen van een bril en handschoenen als het vriest op afspringhoogte",
           "false_answers": [
             "het dragen van een eendelig pak",
             "een harde helm",
             "het dragen van een full-face helm"
+          ]
+        },
+        "EN": {
+          "question": "According to the BVR, which clothing requirement is the most important for a skydiver with a B license?",
+          "true_answer": "Wearing goggles and gloves when it is freezing at exit altitude",
+          "false_answers": [
+            "Wearing a one-piece suit",
+            "A hard helmet",
+            "Wearing a full-face helmet"
           ]
         }
       },
@@ -1129,6 +1541,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Is everyone allowed to sign off their own jumps in their own logbook?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1147,6 +1566,15 @@
       "translations": {
         "NL": {
           "question": "Vanaf welk brevet mag je je eigen logboek tekenen?",
+          "true_answer": "C",
+          "false_answers": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        "EN": {
+          "question": "From which license onwards are you allowed to sign your own logbook?",
           "true_answer": "C",
           "false_answers": [
             "A",
@@ -1175,6 +1603,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "Is the medical self-declaration valid for 2 years?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -1199,6 +1634,15 @@
             "een medische keuring ondergaan",
             "B-brevetters of hoger zijn vrijgesteld van enige vorm van medische keuring"
           ]
+        },
+        "EN": {
+          "question": "From the B license onwards, you must:",
+          "true_answer": "Nothing; you have to judge your own medical fitness for skydiving",
+          "false_answers": [
+            "Fill in a self-declaration",
+            "Undergo a medical examination",
+            "B license holders and higher are exempt from any form of medical examination"
+          ]
         }
       },
       "image": null,
@@ -1216,10 +1660,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Mag een springer met 201 sprongem met 19 knopen wind springen?",
+          "question": "Mag een springer met 201 sprongen met 19 knopen wind springen?",
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Is a skydiver with 201 jumps allowed to jump in 19 knots of wind?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -1239,6 +1690,18 @@
       "translations": {
         "NL": {
           "question": "Vanaf hoeveel sprongen gelden er geen windlimieten meer volgens het BVR?",
+          "true_answer": "200",
+          "false_answers": [
+            "50",
+            "100",
+            "500",
+            "1000",
+            "400",
+            "600"
+          ]
+        },
+        "EN": {
+          "question": "According to the BVR, from how many jumps do wind limits no longer apply?",
           "true_answer": "200",
           "false_answers": [
             "50",
@@ -1270,6 +1733,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "You have an A license and have not jumped for 4 months. Do you need refresher training before you are allowed to jump again?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1296,6 +1766,17 @@
             "theoretische instructie",
             "een herintreedgesprek"
           ]
+        },
+        "EN": {
+          "question": "You have a B license. What do you need after not jumping for 8 months?",
+          "true_answer": "One or more adapted jumps after consulting an instructor",
+          "false_answers": [
+            "Refresher training",
+            "Basic training",
+            "A circuit briefing",
+            "Theoretical instruction",
+            "A re-entry interview"
+          ]
         }
       },
       "image": null,
@@ -1318,6 +1799,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "You have an A license. Are you allowed to be the last to exit the aircraft?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -1337,6 +1825,16 @@
         "NL": {
           "question": "Parachutisten met brevet .. moeten in het vliegtuig begeleid worden door een aangewezen sportparachutist met minimaal een B brevet",
           "true_answer": "geen (alleen SPB)",
+          "false_answers": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "EN": {
+          "question": "Skydivers with license .. must be accompanied in the aircraft by a designated skydiver with at least a B license",
+          "true_answer": "None (SPB only)",
           "false_answers": [
             "A",
             "B",
@@ -1365,6 +1863,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "A friend wants to lend you a rig with a pull-out system. Are you allowed to jump it with an A license?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1382,11 +1887,20 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Welke van de volgende openingsystemen heb je een B brevet voor nodig?",
+          "question": "Welke van de volgende openingssystemen heb je een B brevet voor nodig?",
           "true_answer": "Pull-out",
           "false_answers": [
             "static-line",
             "ripcord",
+            "BOC"
+          ]
+        },
+        "EN": {
+          "question": "Which of the following opening systems requires a B license?",
+          "true_answer": "Pull-out",
+          "false_answers": [
+            "Static line",
+            "Ripcord",
             "BOC"
           ]
         }
@@ -1411,6 +1925,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Is a visual altimeter sufficient for a freefly jump?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1428,13 +1949,23 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Welke extra uitrusing of aanpassing is verplicht bij een freefly sprong (mits je aan de overige voorwaarden voldoet)?",
+          "question": "Welke extra uitrusting of aanpassing is verplicht bij een freefly sprong (mits je aan de overige voorwaarden voldoet)?",
           "true_answer": "Een audible",
           "false_answers": [
             "een 2e visuele hoogtemeter",
             "een AAD offset",
             "een tuck-tab pilot chute",
             "een freefly pak"
+          ]
+        },
+        "EN": {
+          "question": "Which extra equipment or adjustment is mandatory for a freefly jump (provided you meet the other requirements)?",
+          "true_answer": "An audible altimeter",
+          "false_answers": [
+            "A second visual altimeter",
+            "An AAD offset",
+            "A tuck-tab pilot chute",
+            "A freefly suit"
           ]
         }
       },
@@ -1453,10 +1984,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Je hoodkoepel is 4 maanden geleden gepackt. Mag je hiermee springen?",
+          "question": "Je hoofdkoepel is 4 maanden geleden gepackt. Mag je hiermee springen?",
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Your main canopy was packed 4 months ago. Are you allowed to jump it?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -1476,6 +2014,20 @@
       "translations": {
         "NL": {
           "question": "Wat is het uiterste aantal maanden dat er mag zitten tussen het packen van je hoofdkoepel en ermee springen?",
+          "true_answer": "6",
+          "false_answers": [
+            "1",
+            "2",
+            "4",
+            "8",
+            "12",
+            "24",
+            "3",
+            "5"
+          ]
+        },
+        "EN": {
+          "question": "What is the maximum number of months allowed between packing your main canopy and jumping it?",
           "true_answer": "6",
           "false_answers": [
             "1",
@@ -1509,6 +2061,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "A senior rigger signs an airworthiness certificate (VVL) for your rig. Is this allowed?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1535,6 +2094,17 @@
             "een sportspringer met een C brevet",
             "een sportspringer met een D brevet"
           ]
+        },
+        "EN": {
+          "question": "Who may issue an airworthiness certificate (VVL)?",
+          "true_answer": "A master rigger",
+          "false_answers": [
+            "A senior rigger",
+            "An instructor",
+            "A rigger examiner",
+            "A skydiver with a C license",
+            "A skydiver with a D license"
+          ]
         }
       },
       "image": null,
@@ -1556,6 +2126,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Can an instruction (aanwijzing) be an enforcement measure?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -1581,6 +2158,15 @@
             "een lange onderbreking",
             "een aanwijzing"
           ]
+        },
+        "EN": {
+          "question": "Which of these is NOT an enforcement measure described in the BVR?",
+          "true_answer": "A notation (aantekening)",
+          "false_answers": [
+            "A short suspension",
+            "A long suspension",
+            "An instruction (aanwijzing)"
+          ]
         }
       },
       "image": null,
@@ -1598,10 +2184,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Een HI geeft je schriftelijke toesteming om met een hoofdkoepel te springen die een maat kleiner is dan de kompasroos voorschrijft. Mag dit?",
+          "question": "Een HI geeft je schriftelijke toestemming om met een hoofdkoepel te springen die een maat kleiner is dan de kompasroos voorschrijft. Mag dit?",
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "An assistant instructor (HI) gives you written permission to jump a main canopy one size smaller than the canopy size chart (kompasroos) prescribes. Is this allowed?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -1620,7 +2213,7 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Wie mag (als aan alle overige eisen voldaan wordt) toesteming geven om met een hoofdkoepel te springen die een maat kleiner is dan wat de kompasroos voorschrijft?",
+          "question": "Wie mag (als aan alle overige eisen voldaan wordt) toestemming geven om met een hoofdkoepel te springen die een maat kleiner is dan wat de kompasroos voorschrijft?",
           "true_answer": "Een chef-I",
           "false_answers": [
             "Een I",
@@ -1628,6 +2221,17 @@
             "een examinator",
             "een coach",
             "een canopy-coach"
+          ]
+        },
+        "EN": {
+          "question": "Who may (provided all other requirements are met) give permission to jump a main canopy one size smaller than the canopy size chart (kompasroos) prescribes?",
+          "true_answer": "A chief instructor (chef-I)",
+          "false_answers": [
+            "An instructor (I)",
+            "An assistant instructor (HI)",
+            "An examiner",
+            "A coach",
+            "A canopy coach"
           ]
         }
       },
@@ -1651,6 +2255,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "You have a B license and want to keep a digital logbook instead of a paper one. Is this allowed?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1669,6 +2280,15 @@
       "translations": {
         "NL": {
           "question": "Vanaf welk brevet mag je je logboek digitaal bijhouden in plaats van op papier?",
+          "true_answer": "C",
+          "false_answers": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        "EN": {
+          "question": "From which license onwards are you allowed to keep your logbook digitally instead of on paper?",
           "true_answer": "C",
           "false_answers": [
             "A",
@@ -1697,6 +2317,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "With an A license, do you have to report an incident yourself?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1715,6 +2342,20 @@
       "translations": {
         "NL": {
           "question": "Binnen hoeveel werkdagen moet je een voorval melden?",
+          "true_answer": "5",
+          "false_answers": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        "EN": {
+          "question": "Within how many working days must you report an incident?",
           "true_answer": "5",
           "false_answers": [
             "1",
@@ -1748,6 +2389,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Is the cloud cover in this METAR FEW at 230 feet?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": {
@@ -1777,6 +2425,17 @@
             "er is geen signaal",
             "de METAR komt van schiphol"
           ]
+        },
+        "EN": {
+          "question": "Which claim is correct?",
+          "true_answer": "It is 20 degrees Celsius",
+          "false_answers": [
+            "There is FEW cloud at 230 ft",
+            "This METAR was made by a person",
+            "The visibility is 1015 m",
+            "There is no signal",
+            "The METAR is from Schiphol"
+          ]
         }
       },
       "image": {
@@ -1802,6 +2461,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Does a digital altimeter (primarily) use GPS?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1819,6 +2485,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "Does a 100 kg skydiver have a wing loading of 2 on a 200 sq ft main canopy?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -1838,6 +2511,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Can you steer a round parachute as well as a square one?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1856,6 +2536,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "The wind blows across a forest towards the drop zone. Can this cause turbulence?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -1873,6 +2560,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Does the wind described in this METAR come from 260 degrees?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -1899,6 +2593,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "In the Southern Hemisphere, does the air rotate clockwise around a high-pressure area?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -1916,6 +2617,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "Does the air around a low-pressure area flow towards a high-pressure area?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -1938,6 +2646,16 @@
             "een bungeesysteem",
             "een flexpin"
           ]
+        },
+        "EN": {
+          "question": "A pull-out system has:",
+          "true_answer": "A straight closing pin",
+          "false_answers": [
+            "A spring-loaded pilot chute",
+            "A pilot chute at the bottom of the container",
+            "A bungee system",
+            "A flex pin"
+          ]
         }
       },
       "image": null,
@@ -1952,6 +2670,19 @@
       "translations": {
         "NL": {
           "question": "Wat is de wingload van een parachutist met een exitgewicht van 80kg die aan een hoofdkoepel van 150sqft hangt?",
+          "true_answer": "1.17",
+          "false_answers": [
+            "1.2",
+            "1.1",
+            "1.22",
+            "1.15",
+            "1.14",
+            "1.12",
+            "1.23"
+          ]
+        },
+        "EN": {
+          "question": "What is the wing loading of a skydiver with an exit weight of 80 kg under a 150 sq ft main canopy?",
           "true_answer": "1.17",
           "false_answers": [
             "1.2",
@@ -1982,6 +2713,15 @@
             "een C brevet",
             "een ILT ontheffing"
           ]
+        },
+        "EN": {
+          "question": "You want to perform a planned reserve procedure. What is mandatory?",
+          "true_answer": "A tertiary reserve",
+          "false_answers": [
+            "A special briefing",
+            "A C license",
+            "An ILT exemption"
+          ]
         }
       },
       "image": null,
@@ -2006,6 +2746,16 @@
             "een low-flight area",
             "een limited area",
             "een light depression"
+          ]
+        },
+        "EN": {
+          "question": "A certain type of area lies between England and Iceland. What kind of area is this?",
+          "true_answer": "A low-pressure area",
+          "false_answers": [
+            "A high-pressure area",
+            "A low-flight area",
+            "A limited area",
+            "A light depression"
           ]
         }
       },
@@ -2038,6 +2788,19 @@
             "een depressie",
             "een trog"
           ]
+        },
+        "EN": {
+          "question": "What does the thin blue line running across the middle of England indicate?",
+          "true_answer": "An isobar",
+          "false_answers": [
+            "An occluded front",
+            "A warm front",
+            "A cold front",
+            "A high-pressure area",
+            "A low-pressure area",
+            "A depression",
+            "A trough"
+          ]
         }
       },
       "image": {
@@ -2065,6 +2828,15 @@
             "een lijn met driehoekige vertakkingen",
             "een lijn met ronde en driehoekige vertakkingen"
           ]
+        },
+        "EN": {
+          "question": "How do you recognize a convergence line?",
+          "true_answer": "A line with straight tick marks",
+          "false_answers": [
+            "A line with rounded tick marks",
+            "A line with triangular tick marks",
+            "A line with both rounded and triangular tick marks"
+          ]
         }
       },
       "image": null,
@@ -2078,10 +2850,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Je hebt na een harde landing een flinke grasvlek op je hoofkoepel. Dien je dit schoonmaken met (neutrale) zeep?",
+          "question": "Je hebt na een harde landing een flinke grasvlek op je hoofdkoepel. Dien je dit schoonmaken met (neutrale) zeep?",
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "After a hard landing, there is a large grass stain on your main canopy. Should you clean it with (neutral) soap?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -2096,7 +2875,7 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Je glijd na het landen uit in koeienpoep en dit zit zit nu in je lijnen, waarmee moet je dit schoonmaken?",
+          "question": "Je glijdt na het landen uit in koeienpoep en dit zit nu in je lijnen, waarmee moet je dit schoonmaken?",
           "true_answer": "Neutrale zeep",
           "false_answers": [
             "Niet",
@@ -2104,6 +2883,17 @@
             "met water",
             "met azijn",
             "met remmenreiniger"
+          ]
+        },
+        "EN": {
+          "question": "After landing, you slip in cow dung and it is now in your lines. What should you clean it with?",
+          "true_answer": "Neutral soap",
+          "false_answers": [
+            "Don't clean it",
+            "Bleach",
+            "Water",
+            "Vinegar",
+            "Brake cleaner"
           ]
         }
       },
@@ -2122,6 +2912,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "The METAR reports PE and OVC. Is it likely that you can jump in these conditions?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -2145,6 +2942,17 @@
             "nimbostratus",
             "stratocumulus"
           ]
+        },
+        "EN": {
+          "question": "Which of the following clouds is highest in the sky?",
+          "true_answer": "Cirrus",
+          "false_answers": [
+            "Altostratus",
+            "Stratus",
+            "Cumulus",
+            "Nimbostratus",
+            "Stratocumulus"
+          ]
         }
       },
       "image": null,
@@ -2159,12 +2967,22 @@
       "translations": {
         "NL": {
           "question": "Jij bent jumpmaster. Welke signalen moet minimaal overgebracht kunnen worden tussen de jumpmaster/piloot en de grondploeg?",
-          "true_answer": "Springen toegestaan stand-by en cancel",
+          "true_answer": "Springen toegestaan, stand-by en cancel",
           "false_answers": [
             "links-rechts springen toegestaan stand-by en cancel",
             "go-again standby en cancel",
             "straight springen toegestaan en cancel",
             "no-go go-again en links-rechts"
+          ]
+        },
+        "EN": {
+          "question": "You are the jumpmaster. Which signals must at least be possible between the jumpmaster/pilot and the ground crew?",
+          "true_answer": "Jumping allowed, stand-by and cancel",
+          "false_answers": [
+            "Left-right, jumping allowed, stand-by and cancel",
+            "Go-again, stand-by and cancel",
+            "Straight, jumping allowed and cancel",
+            "No-go, go-again and left-right"
           ]
         }
       },
@@ -2187,6 +3005,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "According to the BVR, is a hook knife mandatory from the A license onwards?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -2213,6 +3038,16 @@
             "hij is vervuild",
             "hij is defect"
           ]
+        },
+        "EN": {
+          "question": "What is wrong with this pilot chute?",
+          "true_answer": "It is not cocked",
+          "false_answers": [
+            "It is too small to work reliably",
+            "It is damaged",
+            "It is dirty",
+            "It is defective"
+          ]
         }
       },
       "image": {
@@ -2238,7 +3073,16 @@
           "false_answers": [
             "CRW koepels zijn vaak relatief klein",
             "CRW koepels zijn altijd crossbraced",
-            "CRW koepels zijn ontworpen om aggresief te vliegen"
+            "CRW koepels zijn ontworpen om agressief te vliegen"
+          ]
+        },
+        "EN": {
+          "question": "What is a characteristic of CRW canopies?",
+          "true_answer": "CRW canopies have retractable pilot chutes",
+          "false_answers": [
+            "CRW canopies are often relatively small",
+            "CRW canopies are always cross-braced",
+            "CRW canopies are designed to fly aggressively"
           ]
         }
       },
@@ -2253,10 +3097,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Mag je na 20 sprongen met een hoofkoepel springen uit categorie 2?",
+          "question": "Mag je na 20 sprongen met een hoofdkoepel springen uit categorie 2?",
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "After 20 jumps, are you allowed to jump a main canopy from category 2?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -2280,6 +3131,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "You have to decide the exit order. Do you put the freefly groups before the belly groups?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -2294,6 +3152,21 @@
       "translations": {
         "NL": {
           "question": "Hoeveel jaar (na de datum van de laatst genoteerde sprong) moet je een logboek bewaren?",
+          "true_answer": "5",
+          "false_answers": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        "EN": {
+          "question": "For how many years (after the date of the last logged jump) must you keep a logbook?",
           "true_answer": "5",
           "false_answers": [
             "1",
@@ -2323,10 +3196,17 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Moet je je logboek minimaal 5 jaar bewaren na de datum van de laatste prong in dat logboek?",
+          "question": "Moet je je logboek minimaal 5 jaar bewaren na de datum van de laatste sprong in dat logboek?",
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Do you have to keep your logbook for at least 5 years after the date of the last jump in that logbook?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -2350,6 +3230,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "You have an A license and there has been an incident. Because you do not have a B license, the assistant instructor on duty reports the incident for you. Is this allowed?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -2371,6 +3258,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "The temperature at exit altitude is exactly 0 degrees Celsius. Do you have to wear eye protection and gloves?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -2394,6 +3288,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "An assistant instructor (HI) conducts a harness test. Is this allowed?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -2416,6 +3317,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "A skydiver designated by the instructor conducts a harness test. Is this allowed?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -2437,6 +3345,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "Is an A license holder allowed to board the aircraft without supervision?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -2463,6 +3378,16 @@
             "de chef-I",
             "niemand: dit staat expliciet in het BVR"
           ]
+        },
+        "EN": {
+          "question": "You have a B license. Who may decide whether your footwear and head protection are suitable?",
+          "true_answer": "The instructor",
+          "false_answers": [
+            "You yourself",
+            "The assistant instructor (HI)",
+            "The chief instructor (chef-I)",
+            "Nobody: this is stated explicitly in the BVR"
+          ]
         }
       },
       "image": null,
@@ -2480,13 +3405,23 @@
       "is_active": 1,
       "translations": {
         "NL": {
-          "question": "Welk openingsysteem mag je met een B-brevet niet gebruiken?:",
+          "question": "Welk openingssysteem mag je met een B-brevet niet gebruiken?:",
           "true_answer": "Geen",
           "false_answers": [
             "pull-out",
             "BOC",
             "ripcord",
             "static-line"
+          ]
+        },
+        "EN": {
+          "question": "Which opening system are you NOT allowed to use with a B license?",
+          "true_answer": "None",
+          "false_answers": [
+            "Pull-out",
+            "BOC",
+            "Ripcord",
+            "Static line"
           ]
         }
       },
@@ -2510,7 +3445,16 @@
           "false_answers": [
             "een verlichte hoogtemeter",
             "een of meerdere indicatielampen per springer",
-            "een voldoende verlicht langingsterrein"
+            "een voldoende verlicht landingsterrein"
+          ]
+        },
+        "EN": {
+          "question": "Which of the following is NOT mandatory for a night jump?",
+          "true_answer": "One or more reflectors per skydiver",
+          "false_answers": [
+            "An illuminated altimeter",
+            "One or more indicator lights per skydiver",
+            "A sufficiently lit landing area"
           ]
         }
       },
@@ -2536,6 +3480,16 @@
             "B",
             "D",
             "geen (SPB)"
+          ]
+        },
+        "EN": {
+          "question": "You want to make a skysurf jump. Which license do you need?",
+          "true_answer": "C",
+          "false_answers": [
+            "A",
+            "B",
+            "D",
+            "None (SPB)"
           ]
         }
       },
@@ -2563,6 +3517,17 @@
             "16.000ft",
             "25.000ft"
           ]
+        },
+        "EN": {
+          "question": "From which exit altitude is an oxygen supply in the aircraft (combined with an additional briefing) mandatory?",
+          "true_answer": "15,000 ft",
+          "false_answers": [
+            "13,000 ft",
+            "18,000 ft",
+            "20,000 ft",
+            "16,000 ft",
+            "25,000 ft"
+          ]
         }
       },
       "image": null,
@@ -2587,6 +3552,16 @@
             "3400ft",
             "2500ft",
             "4000ft"
+          ]
+        },
+        "EN": {
+          "question": "What is the minimum exit altitude for a balloon jump?",
+          "true_answer": "3000 ft",
+          "false_answers": [
+            "3500 ft",
+            "3400 ft",
+            "2500 ft",
+            "4000 ft"
           ]
         }
       },
@@ -2614,6 +3589,17 @@
             "1010hpa",
             "1010kpa"
           ]
+        },
+        "EN": {
+          "question": "What is the value of the isobar over England?",
+          "true_answer": "1000 hPa",
+          "false_answers": [
+            "1000 kPa",
+            "1005 hPa",
+            "1005 kPa",
+            "1010 hPa",
+            "1010 kPa"
+          ]
         }
       },
       "image": {
@@ -2639,7 +3625,16 @@
           "false_answers": [
             "een convergentielijn heeft effect op een breed gebied",
             "convergentielijnen bewegen snel",
-            "convergentielijnen onstaan vooral op plekken waar wind uit een richting komt"
+            "convergentielijnen ontstaan vooral op plekken waar wind uit een richting komt"
+          ]
+        },
+        "EN": {
+          "question": "Which of the following statements about convergence lines is true?",
+          "true_answer": "A convergence line often brings a lot of rain",
+          "false_answers": [
+            "A convergence line affects a wide area",
+            "Convergence lines move fast",
+            "Convergence lines mainly form where the wind comes from one direction"
           ]
         }
       },
@@ -2662,6 +3657,16 @@
             "een warmtefront brengt vaak mist bij de frontpassage",
             "een warmtefront beweegt vaak langzaam"
           ]
+        },
+        "EN": {
+          "question": "Which of the following statements about warm fronts is NOT correct?",
+          "true_answer": "A warm front often moves fast",
+          "false_answers": [
+            "Ahead of a warm front you often see cirrus and altostratus clouds",
+            "It often rains a little ahead of the front",
+            "A warm front often brings fog when the front passes",
+            "A warm front often moves slowly"
+          ]
         }
       },
       "image": null,
@@ -2679,6 +3684,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "You jump on a very hot day. Does this increase your chance of harder landings?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -2698,6 +3710,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Does the Kp index affect turbulence?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -2715,6 +3734,13 @@
           "true_answer": "Nee",
           "false_answers": [
             "Ja"
+          ]
+        },
+        "EN": {
+          "question": "You have the wind at your back and are flying towards a group of buildings. Is it likely that you will experience turbulence at this point?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
           ]
         }
       },
@@ -2735,6 +3761,15 @@
             "Het aansluitpunt van de RSL",
             "de volgorde van het 3 ringen systeem",
             "de algehele staat van de risers"
+          ]
+        },
+        "EN": {
+          "question": "What is wrong here?",
+          "true_answer": "The RSL routing",
+          "false_answers": [
+            "The RSL attachment point",
+            "The order of the 3-ring system",
+            "The general condition of the risers"
           ]
         }
       },
@@ -2763,6 +3798,15 @@
             "de algehele staat van de risers",
             "de routing van de RSL"
           ]
+        },
+        "EN": {
+          "question": "What is wrong here?",
+          "true_answer": "The 3-ring system",
+          "false_answers": [
+            "The RSL attachment point",
+            "The general condition of the risers",
+            "The RSL routing"
+          ]
         }
       },
       "image": {
@@ -2788,6 +3832,13 @@
           "false_answers": [
             "Ja"
           ]
+        },
+        "EN": {
+          "question": "Does every collapsible pilot chute have the same indicator color?",
+          "true_answer": "No",
+          "false_answers": [
+            "Yes"
+          ]
         }
       },
       "image": null,
@@ -2805,6 +3856,13 @@
           "true_answer": "Ja",
           "false_answers": [
             "Nee"
+          ]
+        },
+        "EN": {
+          "question": "You have an A license. Is an examination by a doctor required to get a KNVvL medical certificate?",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
           ]
         }
       },
@@ -2828,6 +3886,13 @@
           "false_answers": [
             "Nee"
           ]
+        },
+        "EN": {
+          "question": "Is the following statement correct?: A cold front is usually followed by good (jumping) weather after the front has passed.",
+          "true_answer": "Yes",
+          "false_answers": [
+            "No"
+          ]
         }
       },
       "image": null,
@@ -2845,8 +3910,17 @@
           "true_answer": "Hagel",
           "false_answers": [
             "Regen",
-            "Ijscristallen",
+            "IJskristallen",
             "General (not-specific)"
+          ]
+        },
+        "EN": {
+          "question": "What does the abbreviation GR mean in a METAR?",
+          "true_answer": "Hail",
+          "false_answers": [
+            "Rain",
+            "Ice crystals",
+            "General (not specific)"
           ]
         }
       },
